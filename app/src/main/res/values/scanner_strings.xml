@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scanner_title">扫描二维码</string>
+    <string name="scanner_back">返回</string>
+    <string name="scanner_torch_on">开启手电筒</string>
+    <string name="scanner_torch_off">关闭手电筒</string>
+    <string name="scanner_torch_error">无法切换手电筒</string>
+    <string name="scanner_message_ready">请将账户的验证器二维码放入扫描框。</string>
+    <string name="scanner_message_invalid_code">此二维码与 6 位、30 秒的 TOTP 账户格式不兼容。请扫描其他二维码。</string>
+    <string name="scanner_message_permission_denied">相机权限未开启。可从相册选择图片，或返回首页手动录入账户。</string>
+    <string name="scanner_message_camera_unavailable">相机暂时无法使用。可从相册选择图片，或返回首页手动录入账户。</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/account_menu_share"
+        android:icon="@drawable/ic_menu_share"
+        android:orderInCategory="10"
+        android:title="@string/account_share_qr"
+        app:iconTint="?attr/colorSecondary" />
+
+    <item
+        android:id="@+id/account_menu_rename"
+        android:icon="@drawable/ic_fan_manual"
+        android:orderInCategory="20"
+        android:title="@string/account_rename"
+        app:iconTint="?attr/colorSecondary" />
+
+    <item
+        android:id="@+id/account_menu_delete"
+        android:icon="@drawable/ic_menu_delete"
+        android:orderInCategory="30"
+        android:title="@string/account_delete"
+        app:iconTint="?attr/colorSecondary" />
+</menu>

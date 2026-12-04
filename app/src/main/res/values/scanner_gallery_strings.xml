@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scanner_gallery_open">从相册选择</string>
+    <string name="scanner_gallery_open_error">无法打开相册</string>
+    <string name="scanner_gallery_no_code">图片中未找到二维码</string>
+    <string name="scanner_gallery_read_error">无法读取图片，请重新选择</string>
+    <string name="scanner_gallery_unsupported_code">图片中的二维码不符合 6 位、30 秒的 TOTP 账户格式</string>
+</resources>

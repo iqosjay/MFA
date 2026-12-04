@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/overflow_help"
+        android:icon="@drawable/ic_menu_help"
+        android:orderInCategory="10"
+        android:title="@string/help"
+        app:iconTint="?attr/colorSecondary" />
+
+    <item
+        android:id="@+id/overflow_about"
+        android:icon="@drawable/ic_menu_about"
+        android:orderInCategory="20"
+        android:title="@string/about"
+        app:iconTint="?attr/colorSecondary" />
+
+    <item
+        android:id="@+id/overflow_theme"
+        android:icon="@drawable/ic_menu_theme"
+        android:orderInCategory="30"
+        android:title="@string/app_theme"
+        app:iconTint="?attr/colorSecondary" />
+
+    <item
+        android:id="@+id/overflow_privacy"
+        android:icon="@drawable/ic_menu_privacy"
+        android:orderInCategory="40"
+        android:title="@string/privacy_menu_title"
+        app:iconTint="?attr/colorSecondary" />
+</menu>

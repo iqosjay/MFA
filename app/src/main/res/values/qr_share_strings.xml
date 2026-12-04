@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qr_share_manual_details">手动录入信息</string>
+    <string name="qr_share_issuer_label">发行方</string>
+    <string name="qr_share_no_issuer">未填写</string>
+    <string name="qr_share_copy_secret">复制</string>
+    <string name="qr_share_copy_secret_description">复制 Base32 密钥</string>
+    <string name="qr_share_secret_copied">密钥已复制</string>
+    <string name="qr_share_secret_copy_failed">无法复制密钥</string>
+    <string name="qr_share_parameters">基于时间（TOTP） · SHA1 · 6 位 · 30 秒</string>
+    <string name="qr_share_loading">正在生成二维码</string>
+    <string name="qr_share_save">保存到相册</string>
+    <string name="qr_share_saving">正在保存</string>
+    <string name="qr_share_saved">二维码已保存到相册</string>
+    <string name="qr_share_save_failed">未能保存二维码，请重试</string>
+    <string name="qr_share_permission_denied">需要存储权限才能保存到相册</string>
+</resources>

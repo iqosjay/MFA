@@ -1,0 +1,1303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ThemeOverlay.MFA.Palette.Red50" parent="">
+        <item name="colorPrimary">@color/material_red_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_red_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Red100" parent="">
+        <item name="colorPrimary">@color/material_red_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_red_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Red200" parent="">
+        <item name="colorPrimary">@color/material_red_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_red_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Red300" parent="">
+        <item name="colorPrimary">@color/material_red_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_red_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Red400" parent="">
+        <item name="colorPrimary">@color/material_red_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_red_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Red500" parent="">
+        <item name="colorPrimary">@color/material_red_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_red_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Red600" parent="">
+        <item name="colorPrimary">@color/material_red_600</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_red_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Red700" parent="">
+        <item name="colorPrimary">@color/material_red_700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_red_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Red800" parent="">
+        <item name="colorPrimary">@color/material_red_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_red_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Red900" parent="">
+        <item name="colorPrimary">@color/material_red_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_red_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.RedA100" parent="">
+        <item name="colorPrimary">@color/material_red_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_red_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.RedA200" parent="">
+        <item name="colorPrimary">@color/material_red_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_red_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.RedA400" parent="">
+        <item name="colorPrimary">@color/material_red_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_red_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.RedA700" parent="">
+        <item name="colorPrimary">@color/material_red_a700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_red_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Pink50" parent="">
+        <item name="colorPrimary">@color/material_pink_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_pink_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Pink100" parent="">
+        <item name="colorPrimary">@color/material_pink_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_pink_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Pink200" parent="">
+        <item name="colorPrimary">@color/material_pink_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_pink_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Pink300" parent="">
+        <item name="colorPrimary">@color/material_pink_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_pink_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Pink400" parent="">
+        <item name="colorPrimary">@color/material_pink_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_pink_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Pink500" parent="">
+        <item name="colorPrimary">@color/material_pink_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_pink_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Pink600" parent="">
+        <item name="colorPrimary">@color/material_pink_600</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_pink_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Pink700" parent="">
+        <item name="colorPrimary">@color/material_pink_700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_pink_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Pink800" parent="">
+        <item name="colorPrimary">@color/material_pink_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_pink_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Pink900" parent="">
+        <item name="colorPrimary">@color/material_pink_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_pink_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.PinkA100" parent="">
+        <item name="colorPrimary">@color/material_pink_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_pink_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.PinkA200" parent="">
+        <item name="colorPrimary">@color/material_pink_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_pink_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.PinkA400" parent="">
+        <item name="colorPrimary">@color/material_pink_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_pink_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.PinkA700" parent="">
+        <item name="colorPrimary">@color/material_pink_a700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_pink_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Purple50" parent="">
+        <item name="colorPrimary">@color/material_purple_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_purple_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Purple100" parent="">
+        <item name="colorPrimary">@color/material_purple_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_purple_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Purple200" parent="">
+        <item name="colorPrimary">@color/material_purple_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_purple_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Purple300" parent="">
+        <item name="colorPrimary">@color/material_purple_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_purple_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Purple400" parent="">
+        <item name="colorPrimary">@color/material_purple_400</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_purple_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Purple500" parent="">
+        <item name="colorPrimary">@color/material_purple_500</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_purple_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Purple600" parent="">
+        <item name="colorPrimary">@color/material_purple_600</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_purple_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Purple700" parent="">
+        <item name="colorPrimary">@color/material_purple_700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_purple_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Purple800" parent="">
+        <item name="colorPrimary">@color/material_purple_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_purple_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Purple900" parent="">
+        <item name="colorPrimary">@color/material_purple_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_purple_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.PurpleA100" parent="">
+        <item name="colorPrimary">@color/material_purple_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_purple_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.PurpleA200" parent="">
+        <item name="colorPrimary">@color/material_purple_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_purple_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.PurpleA400" parent="">
+        <item name="colorPrimary">@color/material_purple_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_purple_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.PurpleA700" parent="">
+        <item name="colorPrimary">@color/material_purple_a700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_purple_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.DeepPurple50" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepPurple100" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepPurple200" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepPurple300" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepPurple400" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_400</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepPurple500" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_500</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepPurple600" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_600</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepPurple700" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepPurple800" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepPurple900" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepPurpleA100" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepPurpleA200" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_a200</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepPurpleA400" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_a400</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepPurpleA700" parent="">
+        <item name="colorPrimary">@color/material_deep_purple_a700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_deep_purple_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Indigo50" parent="">
+        <item name="colorPrimary">@color/material_indigo_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Indigo100" parent="">
+        <item name="colorPrimary">@color/material_indigo_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Indigo200" parent="">
+        <item name="colorPrimary">@color/material_indigo_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Indigo300" parent="">
+        <item name="colorPrimary">@color/material_indigo_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Indigo400" parent="">
+        <item name="colorPrimary">@color/material_indigo_400</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Indigo500" parent="">
+        <item name="colorPrimary">@color/material_indigo_500</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Indigo600" parent="">
+        <item name="colorPrimary">@color/material_indigo_600</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Indigo700" parent="">
+        <item name="colorPrimary">@color/material_indigo_700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Indigo800" parent="">
+        <item name="colorPrimary">@color/material_indigo_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Indigo900" parent="">
+        <item name="colorPrimary">@color/material_indigo_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.IndigoA100" parent="">
+        <item name="colorPrimary">@color/material_indigo_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.IndigoA200" parent="">
+        <item name="colorPrimary">@color/material_indigo_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.IndigoA400" parent="">
+        <item name="colorPrimary">@color/material_indigo_a400</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.IndigoA700" parent="">
+        <item name="colorPrimary">@color/material_indigo_a700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Blue50" parent="">
+        <item name="colorPrimary">@color/material_blue_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Blue100" parent="">
+        <item name="colorPrimary">@color/material_blue_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Blue200" parent="">
+        <item name="colorPrimary">@color/material_blue_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Blue300" parent="">
+        <item name="colorPrimary">@color/material_blue_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Blue400" parent="">
+        <item name="colorPrimary">@color/material_blue_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Blue500" parent="">
+        <item name="colorPrimary">@color/material_blue_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Blue600" parent="">
+        <item name="colorPrimary">@color/material_blue_600</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Blue700" parent="">
+        <item name="colorPrimary">@color/material_blue_700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_blue_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Blue800" parent="">
+        <item name="colorPrimary">@color/material_blue_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_blue_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Blue900" parent="">
+        <item name="colorPrimary">@color/material_blue_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_blue_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.BlueA100" parent="">
+        <item name="colorPrimary">@color/material_blue_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.BlueA200" parent="">
+        <item name="colorPrimary">@color/material_blue_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.BlueA400" parent="">
+        <item name="colorPrimary">@color/material_blue_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.BlueA700" parent="">
+        <item name="colorPrimary">@color/material_blue_a700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_blue_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.LightBlue50" parent="">
+        <item name="colorPrimary">@color/material_light_blue_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightBlue100" parent="">
+        <item name="colorPrimary">@color/material_light_blue_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightBlue200" parent="">
+        <item name="colorPrimary">@color/material_light_blue_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightBlue300" parent="">
+        <item name="colorPrimary">@color/material_light_blue_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightBlue400" parent="">
+        <item name="colorPrimary">@color/material_light_blue_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightBlue500" parent="">
+        <item name="colorPrimary">@color/material_light_blue_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightBlue600" parent="">
+        <item name="colorPrimary">@color/material_light_blue_600</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightBlue700" parent="">
+        <item name="colorPrimary">@color/material_light_blue_700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightBlue800" parent="">
+        <item name="colorPrimary">@color/material_light_blue_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightBlue900" parent="">
+        <item name="colorPrimary">@color/material_light_blue_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightBlueA100" parent="">
+        <item name="colorPrimary">@color/material_light_blue_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightBlueA200" parent="">
+        <item name="colorPrimary">@color/material_light_blue_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightBlueA400" parent="">
+        <item name="colorPrimary">@color/material_light_blue_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightBlueA700" parent="">
+        <item name="colorPrimary">@color/material_light_blue_a700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_blue_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Cyan50" parent="">
+        <item name="colorPrimary">@color/material_cyan_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Cyan100" parent="">
+        <item name="colorPrimary">@color/material_cyan_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Cyan200" parent="">
+        <item name="colorPrimary">@color/material_cyan_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Cyan300" parent="">
+        <item name="colorPrimary">@color/material_cyan_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Cyan400" parent="">
+        <item name="colorPrimary">@color/material_cyan_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Cyan500" parent="">
+        <item name="colorPrimary">@color/material_cyan_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Cyan600" parent="">
+        <item name="colorPrimary">@color/material_cyan_600</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Cyan700" parent="">
+        <item name="colorPrimary">@color/material_cyan_700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Cyan800" parent="">
+        <item name="colorPrimary">@color/material_cyan_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Cyan900" parent="">
+        <item name="colorPrimary">@color/material_cyan_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.CyanA100" parent="">
+        <item name="colorPrimary">@color/material_cyan_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.CyanA200" parent="">
+        <item name="colorPrimary">@color/material_cyan_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.CyanA400" parent="">
+        <item name="colorPrimary">@color/material_cyan_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.CyanA700" parent="">
+        <item name="colorPrimary">@color/material_cyan_a700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_cyan_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Teal50" parent="">
+        <item name="colorPrimary">@color/material_teal_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_teal_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Teal100" parent="">
+        <item name="colorPrimary">@color/material_teal_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_teal_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Teal200" parent="">
+        <item name="colorPrimary">@color/material_teal_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_teal_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Teal300" parent="">
+        <item name="colorPrimary">@color/material_teal_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_teal_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Teal400" parent="">
+        <item name="colorPrimary">@color/material_teal_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_teal_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Teal500" parent="">
+        <item name="colorPrimary">@color/material_teal_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_teal_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Teal600" parent="">
+        <item name="colorPrimary">@color/material_teal_600</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_teal_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Teal700" parent="">
+        <item name="colorPrimary">@color/material_teal_700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_teal_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Teal800" parent="">
+        <item name="colorPrimary">@color/material_teal_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_teal_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Teal900" parent="">
+        <item name="colorPrimary">@color/material_teal_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_teal_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.TealA100" parent="">
+        <item name="colorPrimary">@color/material_teal_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_teal_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.TealA200" parent="">
+        <item name="colorPrimary">@color/material_teal_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_teal_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.TealA400" parent="">
+        <item name="colorPrimary">@color/material_teal_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_teal_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.TealA700" parent="">
+        <item name="colorPrimary">@color/material_teal_a700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_teal_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Green50" parent="">
+        <item name="colorPrimary">@color/material_green_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_green_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Green100" parent="">
+        <item name="colorPrimary">@color/material_green_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_green_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Green200" parent="">
+        <item name="colorPrimary">@color/material_green_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_green_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Green300" parent="">
+        <item name="colorPrimary">@color/material_green_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_green_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Green400" parent="">
+        <item name="colorPrimary">@color/material_green_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_green_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Green500" parent="">
+        <item name="colorPrimary">@color/material_green_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_green_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Green600" parent="">
+        <item name="colorPrimary">@color/material_green_600</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_green_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Green700" parent="">
+        <item name="colorPrimary">@color/material_green_700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_green_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Green800" parent="">
+        <item name="colorPrimary">@color/material_green_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_green_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Green900" parent="">
+        <item name="colorPrimary">@color/material_green_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_green_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.GreenA100" parent="">
+        <item name="colorPrimary">@color/material_green_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_green_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.GreenA200" parent="">
+        <item name="colorPrimary">@color/material_green_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_green_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.GreenA400" parent="">
+        <item name="colorPrimary">@color/material_green_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_green_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.GreenA700" parent="">
+        <item name="colorPrimary">@color/material_green_a700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_green_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.LightGreen50" parent="">
+        <item name="colorPrimary">@color/material_light_green_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightGreen100" parent="">
+        <item name="colorPrimary">@color/material_light_green_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightGreen200" parent="">
+        <item name="colorPrimary">@color/material_light_green_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightGreen300" parent="">
+        <item name="colorPrimary">@color/material_light_green_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightGreen400" parent="">
+        <item name="colorPrimary">@color/material_light_green_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightGreen500" parent="">
+        <item name="colorPrimary">@color/material_light_green_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightGreen600" parent="">
+        <item name="colorPrimary">@color/material_light_green_600</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightGreen700" parent="">
+        <item name="colorPrimary">@color/material_light_green_700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightGreen800" parent="">
+        <item name="colorPrimary">@color/material_light_green_800</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightGreen900" parent="">
+        <item name="colorPrimary">@color/material_light_green_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightGreenA100" parent="">
+        <item name="colorPrimary">@color/material_light_green_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightGreenA200" parent="">
+        <item name="colorPrimary">@color/material_light_green_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightGreenA400" parent="">
+        <item name="colorPrimary">@color/material_light_green_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LightGreenA700" parent="">
+        <item name="colorPrimary">@color/material_light_green_a700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_light_green_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Lime50" parent="">
+        <item name="colorPrimary">@color/material_lime_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_lime_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Lime100" parent="">
+        <item name="colorPrimary">@color/material_lime_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_lime_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Lime200" parent="">
+        <item name="colorPrimary">@color/material_lime_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_lime_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Lime300" parent="">
+        <item name="colorPrimary">@color/material_lime_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_lime_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Lime400" parent="">
+        <item name="colorPrimary">@color/material_lime_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_lime_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Lime500" parent="">
+        <item name="colorPrimary">@color/material_lime_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_lime_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Lime600" parent="">
+        <item name="colorPrimary">@color/material_lime_600</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_lime_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Lime700" parent="">
+        <item name="colorPrimary">@color/material_lime_700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_lime_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Lime800" parent="">
+        <item name="colorPrimary">@color/material_lime_800</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_lime_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Lime900" parent="">
+        <item name="colorPrimary">@color/material_lime_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_lime_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LimeA100" parent="">
+        <item name="colorPrimary">@color/material_lime_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_lime_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LimeA200" parent="">
+        <item name="colorPrimary">@color/material_lime_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_lime_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LimeA400" parent="">
+        <item name="colorPrimary">@color/material_lime_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_lime_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.LimeA700" parent="">
+        <item name="colorPrimary">@color/material_lime_a700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_lime_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Yellow50" parent="">
+        <item name="colorPrimary">@color/material_yellow_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Yellow100" parent="">
+        <item name="colorPrimary">@color/material_yellow_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Yellow200" parent="">
+        <item name="colorPrimary">@color/material_yellow_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Yellow300" parent="">
+        <item name="colorPrimary">@color/material_yellow_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Yellow400" parent="">
+        <item name="colorPrimary">@color/material_yellow_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Yellow500" parent="">
+        <item name="colorPrimary">@color/material_yellow_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Yellow600" parent="">
+        <item name="colorPrimary">@color/material_yellow_600</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Yellow700" parent="">
+        <item name="colorPrimary">@color/material_yellow_700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Yellow800" parent="">
+        <item name="colorPrimary">@color/material_yellow_800</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Yellow900" parent="">
+        <item name="colorPrimary">@color/material_yellow_900</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.YellowA100" parent="">
+        <item name="colorPrimary">@color/material_yellow_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.YellowA200" parent="">
+        <item name="colorPrimary">@color/material_yellow_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.YellowA400" parent="">
+        <item name="colorPrimary">@color/material_yellow_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.YellowA700" parent="">
+        <item name="colorPrimary">@color/material_yellow_a700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_yellow_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Amber50" parent="">
+        <item name="colorPrimary">@color/material_amber_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Amber100" parent="">
+        <item name="colorPrimary">@color/material_amber_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Amber200" parent="">
+        <item name="colorPrimary">@color/material_amber_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Amber300" parent="">
+        <item name="colorPrimary">@color/material_amber_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Amber400" parent="">
+        <item name="colorPrimary">@color/material_amber_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Amber500" parent="">
+        <item name="colorPrimary">@color/material_amber_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Amber600" parent="">
+        <item name="colorPrimary">@color/material_amber_600</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Amber700" parent="">
+        <item name="colorPrimary">@color/material_amber_700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Amber800" parent="">
+        <item name="colorPrimary">@color/material_amber_800</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Amber900" parent="">
+        <item name="colorPrimary">@color/material_amber_900</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.AmberA100" parent="">
+        <item name="colorPrimary">@color/material_amber_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.AmberA200" parent="">
+        <item name="colorPrimary">@color/material_amber_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.AmberA400" parent="">
+        <item name="colorPrimary">@color/material_amber_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.AmberA700" parent="">
+        <item name="colorPrimary">@color/material_amber_a700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_amber_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Orange50" parent="">
+        <item name="colorPrimary">@color/material_orange_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Orange100" parent="">
+        <item name="colorPrimary">@color/material_orange_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Orange200" parent="">
+        <item name="colorPrimary">@color/material_orange_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Orange300" parent="">
+        <item name="colorPrimary">@color/material_orange_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Orange400" parent="">
+        <item name="colorPrimary">@color/material_orange_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Orange500" parent="">
+        <item name="colorPrimary">@color/material_orange_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Orange600" parent="">
+        <item name="colorPrimary">@color/material_orange_600</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Orange700" parent="">
+        <item name="colorPrimary">@color/material_orange_700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Orange800" parent="">
+        <item name="colorPrimary">@color/material_orange_800</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Orange900" parent="">
+        <item name="colorPrimary">@color/material_orange_900</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.OrangeA100" parent="">
+        <item name="colorPrimary">@color/material_orange_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.OrangeA200" parent="">
+        <item name="colorPrimary">@color/material_orange_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.OrangeA400" parent="">
+        <item name="colorPrimary">@color/material_orange_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.OrangeA700" parent="">
+        <item name="colorPrimary">@color/material_orange_a700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_orange_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.DeepOrange50" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepOrange100" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepOrange200" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepOrange300" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepOrange400" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepOrange500" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepOrange600" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_600</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepOrange700" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_700</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepOrange800" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_800</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepOrange900" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_900</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepOrangeA100" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_a100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_a100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepOrangeA200" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_a200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_a200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepOrangeA400" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_a400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_a400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.DeepOrangeA700" parent="">
+        <item name="colorPrimary">@color/material_deep_orange_a700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_deep_orange_a700</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Brown50" parent="">
+        <item name="colorPrimary">@color/material_brown_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_brown_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Brown100" parent="">
+        <item name="colorPrimary">@color/material_brown_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_brown_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Brown200" parent="">
+        <item name="colorPrimary">@color/material_brown_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_brown_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Brown300" parent="">
+        <item name="colorPrimary">@color/material_brown_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_brown_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Brown400" parent="">
+        <item name="colorPrimary">@color/material_brown_400</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_brown_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Brown500" parent="">
+        <item name="colorPrimary">@color/material_brown_500</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_brown_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Brown600" parent="">
+        <item name="colorPrimary">@color/material_brown_600</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_brown_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Brown700" parent="">
+        <item name="colorPrimary">@color/material_brown_700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_brown_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Brown800" parent="">
+        <item name="colorPrimary">@color/material_brown_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_brown_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Brown900" parent="">
+        <item name="colorPrimary">@color/material_brown_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_brown_900</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Grey50" parent="">
+        <item name="colorPrimary">@color/material_grey_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_grey_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Grey100" parent="">
+        <item name="colorPrimary">@color/material_grey_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_grey_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Grey200" parent="">
+        <item name="colorPrimary">@color/material_grey_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_grey_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Grey300" parent="">
+        <item name="colorPrimary">@color/material_grey_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_grey_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Grey400" parent="">
+        <item name="colorPrimary">@color/material_grey_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_grey_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Grey500" parent="">
+        <item name="colorPrimary">@color/material_grey_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_grey_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Grey600" parent="">
+        <item name="colorPrimary">@color/material_grey_600</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_grey_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Grey700" parent="">
+        <item name="colorPrimary">@color/material_grey_700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_grey_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Grey800" parent="">
+        <item name="colorPrimary">@color/material_grey_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_grey_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.Grey900" parent="">
+        <item name="colorPrimary">@color/material_grey_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_grey_900</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.BlueGrey50" parent="">
+        <item name="colorPrimary">@color/material_blue_grey_50</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_grey_50</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.BlueGrey100" parent="">
+        <item name="colorPrimary">@color/material_blue_grey_100</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_grey_100</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.BlueGrey200" parent="">
+        <item name="colorPrimary">@color/material_blue_grey_200</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_grey_200</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.BlueGrey300" parent="">
+        <item name="colorPrimary">@color/material_blue_grey_300</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_grey_300</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.BlueGrey400" parent="">
+        <item name="colorPrimary">@color/material_blue_grey_400</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_grey_400</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.BlueGrey500" parent="">
+        <item name="colorPrimary">@color/material_blue_grey_500</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_blue_grey_500</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.BlueGrey600" parent="">
+        <item name="colorPrimary">@color/material_blue_grey_600</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_blue_grey_600</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.BlueGrey700" parent="">
+        <item name="colorPrimary">@color/material_blue_grey_700</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_blue_grey_700</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.BlueGrey800" parent="">
+        <item name="colorPrimary">@color/material_blue_grey_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_blue_grey_800</item>
+    </style>
+    <style name="ThemeOverlay.MFA.Palette.BlueGrey900" parent="">
+        <item name="colorPrimary">@color/material_blue_grey_900</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_blue_grey_900</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.Black" parent="">
+        <item name="colorPrimary">@color/material_black</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_black</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.Palette.White" parent="">
+        <item name="colorPrimary">@color/material_white</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSecondary">@color/mfa_action_white</item>
+    </style>
+</resources>

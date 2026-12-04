@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="vm"
+            type="com.roy.android.mfa.scanner.ScannerViewModel" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?android:attr/colorBackground"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/scanner_toolbar_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/colorPrimary"
+            android:elevation="4dp">
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/scanner_toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:background="@android:color/transparent"
+                app:menu="@menu/scanner_toolbar"
+                app:navigationContentDescription="@string/scanner_back"
+                app:navigationIcon="@drawable/ic_scanner_back"
+                app:navigationIconTint="?attr/colorOnPrimary"
+                app:title="@string/scanner_title"
+                app:titleTextColor="?attr/colorOnPrimary" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@android:color/black">
+
+            <androidx.camera.view.PreviewView
+                android:id="@+id/scanner_preview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:implementationMode="compatible"
+                app:scaleType="fillCenter" />
+
+            <com.roy.android.mfa.scanner.ScannerGuideView
+                android:id="@+id/scanner_guide"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/scanner_hint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:gravity="center"
+                    android:text="@{vm.message ?? @string/scanner_message_ready}"
+                    android:textAppearance="?attr/textAppearanceBody2"
+                    android:textColor="@android:color/white" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/scanner_torch"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/scanner_torch_on"
+                    android:enabled="false"
+                    android:scaleType="centerInside"
+                    android:visibility="gone"
+                    app:srcCompat="@drawable/ic_scanner_torch"
+                    app:tint="@android:color/white" />
+            </com.roy.android.mfa.scanner.ScannerGuideView>
+        </FrameLayout>
+    </LinearLayout>
+</layout>

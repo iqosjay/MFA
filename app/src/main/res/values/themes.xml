@@ -1,0 +1,42 @@
+<resources>
+    <style name="Theme.MFA" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/material_indigo_500</item>
+        <item name="colorPrimaryDark">?attr/colorPrimary</item>
+        <item name="colorPrimaryVariant">?attr/colorPrimary</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/mfa_action_indigo_500</item>
+        <item name="colorSecondaryVariant">?attr/colorSecondary</item>
+        <item name="colorOnSecondary">@color/mfa_secondary_foreground</item>
+        <item name="colorControlActivated">?attr/colorSecondary</item>
+        <item name="android:textColorLink">?attr/colorSecondary</item>
+        <item name="materialButtonStyle">@style/Widget.MFA.Button</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MFA.MaterialAlertDialog</item>
+        <item name="textInputStyle">@style/Widget.MFA.TextInputLayout</item>
+        <item name="textInputOutlinedStyle">@style/Widget.MFA.TextInputLayout</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Widget.MFA.Button" parent="Widget.MaterialComponents.Button">
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="Widget.MFA.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/mfa_input_stroke</item>
+        <item name="hintTextColor">?attr/colorSecondary</item>
+    </style>
+
+    <style name="ThemeOverlay.MFA.MaterialAlertDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="buttonBarButtonStyle">@style/Widget.MFA.DialogButton</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.MFA.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.MFA.DialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.MFA.DialogButton</item>
+    </style>
+
+    <style name="Widget.MFA.DialogButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">?attr/colorSecondary</item>
+        <item name="rippleColor">@color/mfa_dialog_button_ripple</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <color name="mfa_secondary_foreground">#FFFFFFFF</color>
+</resources>
