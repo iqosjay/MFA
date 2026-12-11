@@ -49,7 +49,7 @@
     <string name="code_pending">正在生成验证码</string>
     <string name="code_unavailable">无法生成验证码</string>
     <string name="code_refresh_in">%1$02d 秒后刷新</string>
-    <string name="help_body">扫码绑定\n在服务提供方的双重验证页面选择验证器应用，然后扫描它显示的 otpauth 二维码。\n\n手动录入\n如果无法扫码，请从服务提供方获取 Base32 密钥，输入账户名和密钥。发行方可留空。\n\n验证码\n每个账户显示 6 位验证码，每 30 秒更新一次。点击账户卡片可复制当前验证码。如果验证码持续无效，请检查设备是否启用了自动设置日期和时间。\n\n账户管理\n通过卡片右侧菜单展示绑定二维码、重命名或删除账户。重命名和删除需要确认。</string>
+    <string name="help_body">扫码绑定\n在服务提供方的双重验证页面选择验证器应用，然后扫描它显示的 otpauth 二维码。\n\n手动录入\n如果无法扫码，请从服务提供方获取 Base32 密钥，输入账户名和密钥。发行方可留空。\n\n验证码\n每个账户显示 6 位验证码，每 30 秒更新一次。点击账户卡片可复制当前验证码。如果验证码持续无效，请检查设备是否启用了自动设置日期和时间。\n\n账户管理\n长按账户卡片并上下拖动可调整顺序，松手后自动保存。通过卡片右侧菜单展示绑定二维码、重命名或删除账户。重命名和删除需要确认。</string>
     <string name="about_body">MFA 验证器\n版本 %1$s\n\n在设备上生成符合 RFC 6238 的时间型一次性验证码。\n\n邮箱\n%2$s\n\nGitHub\n%3$s</string>
     <string name="about_contact_email" translatable="false">iqosjay@gmail.com</string>
     <string name="about_repository_url" translatable="false">https://github.com/iqosjay/MFA</string>

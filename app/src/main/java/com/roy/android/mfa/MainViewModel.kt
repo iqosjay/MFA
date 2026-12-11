@@ -1,6 +1,7 @@
 package com.roy.android.mfa
 
 import android.app.Application
+import androidx.annotation.MainThread
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.roy.android.mfa.account.AccountCard
@@ -26,6 +27,9 @@ import kotlinx.coroutines.withContext
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
   private val preferences = PrefsHelper.get(application, PRIVACY_PREFERENCES)
+  private val accountPreferences = PrefsHelper.get(application, ACCOUNT_PREFERENCES)
+  private var savedAccountOrder = accountPreferences.getString(ACCOUNT_ORDER).orEmpty().split(',').filter { it.isNotEmpty() }
+  private var accountOrder = savedAccountOrder
   private val repository by lazy { AccountRepository(application) }
   private val storedAccounts = MutableStateFlow<List<StoredAccount>>(emptyList())
   private val mutableClock = MutableStateFlow(readClock(System.currentTimeMillis()))
@@ -48,18 +52,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
       combine(storedAccounts, periods) { accounts, period -> accounts to period }
         .collectLatest { (accounts, period) ->
           val previous = mutableCards.value.associateBy { it.id }
-          mutableCards.value = accounts.map { account ->
+          val pendingCards = accounts.map { account ->
             val old = previous[account.id]?.takeIf { it.period == period }
             AccountCard(account.id, account.name, account.issuer, period, old?.code, failed = old?.failed ?: false)
           }
+          showCards(pendingCards)
           try {
-            mutableCards.value = withContext(Dispatchers.IO) {
+            val generatedCards = withContext(Dispatchers.IO) {
               repository.generateCodes(accounts, period, period * TOTP_PERIOD_SECONDS)
             }
+            showCards(generatedCards)
           } catch (x: Throwable) {
             when (x) {
               is CancellationException -> throw x
-              is Exception             -> mutableCards.value = accounts.map { AccountCard(it.id, it.name, it.issuer, period, failed = true) }
+              is Exception             -> showCards(accounts.map { AccountCard(it.id, it.name, it.issuer, period, failed = true) })
               else                     -> throw x
             }
           }
@@ -109,7 +115,33 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
   fun delete(id: String) {
     runStorageOperation(R.string.account_delete_error) {
       check(withContext(Dispatchers.IO) { repository.delete(id) })
+      accountOrder = accountOrder.filterNot { id == it }
       storedAccounts.value = storedAccounts.value.filterNot { id == it.id }
+      saveAccountOrder()
+    }
+  }
+
+  @MainThread
+  internal fun moveAccount(id: String, targetId: String): List<AccountCard>? {
+    val items = mutableCards.value
+    val fromPosition = items.indexOfFirst { id == it.id }
+    val toPosition = items.indexOfFirst { targetId == it.id }
+    if (0 > fromPosition || 0 > toPosition || fromPosition == toPosition) {
+      return null
+    }
+    val reordered = items.toMutableList().apply {
+      add(toPosition, removeAt(fromPosition))
+    }
+    accountOrder = reordered.map { it.id }
+    mutableCards.value = reordered
+    return reordered
+  }
+
+  @MainThread
+  internal fun saveAccountOrder() {
+    if (savedAccountOrder != accountOrder) {
+      accountPreferences.put(ACCOUNT_ORDER, accountOrder.joinToString(","))
+      savedAccountOrder = accountOrder
     }
   }
 
@@ -119,6 +151,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
       mutableClock.value = readClock(now)
       delay(1000L - now % 1000L)
     }
+  }
+
+  private fun showCards(items: List<AccountCard>) {
+    // Code generation can finish after a drag has changed the order.
+    val positions = accountOrder.withIndex().associate { (index, id) -> id to index }
+    mutableCards.value = items.sortedBy { positions[it.id] ?: Int.MAX_VALUE }
   }
 
   private fun runStorageOperation(message: Int, operation: suspend () -> Unit) {
@@ -145,6 +183,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     const val TOTP_PERIOD_SECONDS = 30
     private const val PRIVACY_PREFERENCES = "privacy"
     private const val PRIVACY_ACCEPTED = "accepted"
+    private const val ACCOUNT_PREFERENCES = "accounts"
+    private const val ACCOUNT_ORDER = "order"
 
     internal fun readClock(epochMillis: Long): TotpClock {
       val seconds = epochMillis.coerceAtLeast(0L) / 1000L

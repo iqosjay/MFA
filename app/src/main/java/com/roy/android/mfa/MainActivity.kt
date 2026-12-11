@@ -30,7 +30,9 @@ import androidx.core.view.updatePadding
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.roy.android.mfa.account.AccountAdapter
@@ -60,7 +62,35 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
 
   private lateinit var menu: FloatingMenu
   private var dialogJob: Job? = null
-  private val accountAdapter = AccountAdapter(::copyAccountCode, ::showAccountActions)
+  private val accountAdapter = AccountAdapter(::copyAccountCode, ::showAccountActions, ::startAccountDrag)
+  private val accountTouchHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0) {
+    override fun isLongPressDragEnabled(): Boolean = false
+
+    override fun isItemViewSwipeEnabled(): Boolean = false
+
+    override fun onMove(
+      recyclerView: RecyclerView,
+      viewHolder: RecyclerView.ViewHolder,
+      target: RecyclerView.ViewHolder
+    ): Boolean {
+      val accounts = accountAdapter.currentList
+      val source = accounts.getOrNull(viewHolder.bindingAdapterPosition) ?: return false
+      val destination = accounts.getOrNull(target.bindingAdapterPosition) ?: return false
+      val reordered = viewModel.moveAccount(source.id, destination.id) ?: return false
+      // Deliver the new positions before ItemTouchHelper asks the layout manager to place the card.
+      accountAdapter.showAccounts(reordered)
+      return true
+    }
+
+    override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {}
+
+    override fun onSelectedChanged(viewHolder: RecyclerView.ViewHolder?, actionState: Int) {
+      super.onSelectedChanged(viewHolder, actionState)
+      if (ItemTouchHelper.ACTION_STATE_IDLE == actionState) {
+        viewModel.saveAccountOrder()
+      }
+    }
+  })
   private val scanner = registerForActivityResult(ScannerActivity.contract) { account ->
     if (null != account && viewModel.privacyAccepted.value) {
       lifecycleScope.launch {
@@ -98,9 +128,16 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
     }
   }
 
+  override fun onStop() {
+    viewModel.saveAccountOrder()
+    super.onStop()
+  }
+
   override fun onDestroy() {
     menu.release()
+    // Removing the holders first lets ItemTouchHelper end an active drag before detaching.
     binding.accountsList.adapter = null
+    accountTouchHelper.attachToRecyclerView(null)
     super.onDestroy()
   }
 
@@ -119,6 +156,7 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
       views.accountsList.let { list ->
         list.layoutManager = LinearLayoutManager(this)
         list.adapter = accountAdapter
+        accountTouchHelper.attachToRecyclerView(list)
       }
       views.retryButton.setOnClickListener { viewModel.openStorage() }
       menu = FloatingMenu(views, this, onBackPressedDispatcher).also {
@@ -127,6 +165,14 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
       }
     }
     setupOverflowMenu()
+  }
+
+  private fun startAccountDrag(holder: AccountAdapter.Holder): Boolean {
+    if (2 > accountAdapter.itemCount || RecyclerView.NO_POSITION == holder.bindingAdapterPosition) {
+      return false
+    }
+    accountTouchHelper.startDrag(holder)
+    return true
   }
 
   private fun setupOverflowMenu() {
