@@ -1,6 +1,7 @@
 package com.roy.android.mfa
 
 import android.app.Application
+import android.content.Context
 import androidx.annotation.MainThread
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.isActive
@@ -87,6 +89,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
       runStorageOperation(R.string.storage_open_error) {
         storedAccounts.value = withContext(Dispatchers.IO) { repository.list() }
         mutableStorageReady.value = true
+      }
+    }
+  }
+
+  internal fun addScannedAccount(input: OtpAccountInput) {
+    if (privacyAccepted.value) {
+      // Wait in the retained model if another database write overlaps a rotation.
+      viewModelScope.launch {
+        busy.first { !it }
+        if (storageReady.value) {
+          add(input)
+        }
       }
     }
   }
@@ -185,6 +199,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private const val PRIVACY_ACCEPTED = "accepted"
     private const val ACCOUNT_PREFERENCES = "accounts"
     private const val ACCOUNT_ORDER = "order"
+
+    internal fun acceptedPrivacy(context: Context) = PrefsHelper.get(context, PRIVACY_PREFERENCES).getBool(PRIVACY_ACCEPTED)
 
     internal fun readClock(epochMillis: Long): TotpClock {
       val seconds = epochMillis.coerceAtLeast(0L) / 1000L

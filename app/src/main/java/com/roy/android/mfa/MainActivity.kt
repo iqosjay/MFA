@@ -1,11 +1,8 @@
 package com.roy.android.mfa
 
-import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.graphics.Color
 import android.net.Uri
-import android.os.Bundle
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.method.LinkMovementMethod
@@ -15,11 +12,7 @@ import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.View
-import android.view.WindowManager
 import android.widget.Toast
-import androidx.activity.SystemBarStyle
-import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.PopupMenu
@@ -42,14 +35,14 @@ import com.roy.android.mfa.account.QRCodeShareActivity
 import com.roy.android.mfa.common.BaseActivity
 import com.roy.android.mfa.common.awaitDismissal
 import com.roy.android.mfa.common.utils.copySensitiveText
+import com.roy.android.mfa.common.utils.dpi
 import com.roy.android.mfa.databinding.ActivityMainBinding
 import com.roy.android.mfa.databinding.DialogAboutBinding
+import com.roy.android.mfa.scanner.OtpAccountInput
 import com.roy.android.mfa.scanner.ScannerActivity
-import com.roy.android.mfa.theme.MFATheme
 import com.roy.android.mfa.theme.ThemeActivity
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
@@ -62,7 +55,11 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
 
   private lateinit var menu: FloatingMenu
   private var dialogJob: Job? = null
-  private val accountAdapter = AccountAdapter(::copyAccountCode, ::showAccountActions, ::startAccountDrag)
+  private val accountAdapter = AccountAdapter().apply {
+    this.onCopy = ::copyAccountCode
+    this.onManage = ::showAccountActions
+    this.onStartDrag = ::startAccountDrag
+  }
   private val accountTouchHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0) {
     override fun isLongPressDragEnabled(): Boolean = false
 
@@ -91,34 +88,16 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
       }
     }
   })
-  private val scanner = registerForActivityResult(ScannerActivity.contract) { account ->
-    if (null != account && viewModel.privacyAccepted.value) {
-      lifecycleScope.launch {
-        viewModel.busy.first { !it }
-        if (viewModel.storageReady.value) {
-          viewModel.add(account)
-        }
-      }
-    }
-  }
-  private val themePicker = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-    if (Activity.RESULT_OK == result.resultCode) {
-      recreate()
+
+  override fun onPageResult(result: Any) {
+    if (result is OtpAccountInput) {
+      viewModel.addScannedAccount(result)
     }
   }
 
-  override fun onCreate(savedInstanceState: Bundle?) {
-    MFATheme.apply(this)
-    window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-    enableEdgeToEdge(
-      statusBarStyle = if (MFATheme.usesDarkStatusIcons(this)) {
-        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-      } else {
-        SystemBarStyle.dark(Color.TRANSPARENT)
-      },
-      navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT)
-    )
-    super.onCreate(savedInstanceState)
+  override fun onBackPressed(): Boolean = menu.collapse() || super.onBackPressed()
+
+  override fun onInitialize() {
     setupViews()
     observeAccounts()
     if (viewModel.privacyAccepted.value) {
@@ -128,17 +107,32 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
     }
   }
 
+  override fun onStart() {
+    if (!themedContext.matchesPreferences()) {
+      val scroll = binding.accountsList.layoutManager?.onSaveInstanceState()
+      releaseViews()
+      mountContent()
+      setupViews()
+      binding.accountsList.layoutManager?.onRestoreInstanceState(scroll)
+    }
+    super.onStart()
+  }
+
   override fun onStop() {
     viewModel.saveAccountOrder()
     super.onStop()
   }
 
   override fun onDestroy() {
+    releaseViews()
+    super.onDestroy()
+  }
+
+  private fun releaseViews() {
     menu.release()
     // Removing the holders first lets ItemTouchHelper end an active drag before detaching.
     binding.accountsList.adapter = null
     accountTouchHelper.attachToRecyclerView(null)
-    super.onDestroy()
   }
 
   private fun setupViews() {
@@ -152,16 +146,22 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
         }
         ViewCompat.requestApplyInsets(root)
       }
-      views.toolbar.setNavigationOnClickListener { finishAndRemoveTask() }
+      views.toolbar.setNavigationOnClickListener { host.finishAndRemoveTask() }
       views.accountsList.let { list ->
-        list.layoutManager = LinearLayoutManager(this)
+        list.layoutManager = LinearLayoutManager(themedContext)
+        list.addOnLayoutChangeListener { view, left, _, right, _, _, _, _, _ ->
+          val inset = maxOf(0, (right - left - 600.dpi) / 2)
+          if (inset != view.paddingLeft) {
+            view.updatePadding(left = inset, right = inset)
+          }
+        }
         list.adapter = accountAdapter
         accountTouchHelper.attachToRecyclerView(list)
       }
       views.retryButton.setOnClickListener { viewModel.openStorage() }
-      menu = FloatingMenu(views, this, onBackPressedDispatcher).also {
-        it.action(views.menuScan) { scanner.launch(Unit) }
-        it.action(views.menuManual, ::showManualEntry)
+      menu = FloatingMenu(stage, views.content, views.accountsList).also {
+        it.onScan = { navigator.presentActivity(ScannerActivity()) }
+        it.onManual = ::showManualEntry
       }
     }
     setupOverflowMenu()
@@ -192,14 +192,14 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
   }
 
   private fun showOverflowMenu(anchor: View) {
-    PopupMenu(this, anchor, Gravity.END).apply {
+    PopupMenu(anchor.context, anchor, Gravity.END).apply {
       inflate(R.menu.main_overflow)
       setForceShowIcon(true)
       setOnMenuItemClickListener { item ->
         when (item.itemId) {
           R.id.overflow_help    -> withDialog { showMessage(R.string.help, R.string.help_body) }
           R.id.overflow_about   -> withDialog { showAbout() }
-          R.id.overflow_theme   -> themePicker.launch(Intent(this@MainActivity, ThemeActivity::class.java))
+          R.id.overflow_theme   -> navigator.presentActivity(ThemeActivity())
           R.id.overflow_privacy -> withDialog { showMessage(R.string.privacy_title, R.string.privacy_body) }
           else                  -> return@setOnMenuItemClickListener false
         }
@@ -210,8 +210,8 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
   }
 
   private fun observeAccounts() {
-    lifecycleScope.launch {
-      repeatOnLifecycle(Lifecycle.State.STARTED) {
+    viewLifecycleOwner.lifecycleScope.launch {
+      viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
         launch { viewModel.runClock() }
         launch { viewModel.cards.collect(accountAdapter::showAccounts) }
         launch { viewModel.clock.collect(accountAdapter::showClock) }
@@ -230,11 +230,11 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
   }
 
   private suspend fun showFirstLaunchPrivacy() {
-    val dialog = AlertDialog.Builder(this)
+    val dialog = MaterialAlertDialogBuilder(themedContext)
       .setTitle(R.string.privacy_title)
       .setMessage(R.string.privacy_body)
       .setCancelable(false)
-      .setNegativeButton(R.string.privacy_decline) { _, _ -> finishAndRemoveTask() }
+      .setNegativeButton(R.string.privacy_decline) { _, _ -> host.finishAndRemoveTask() }
       .setPositiveButton(R.string.privacy_accept, null)
       .create()
       .apply {
@@ -253,7 +253,7 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
 
   private fun showManualEntry() {
     withDialog {
-      val entry = AccountInputDialog.Builder(this).build()
+      val entry = AccountInputDialog.Builder(themedContext).build()
       if (AccountInputDialog.RESULT_CONFIRMED == entry.await()) {
         entry.accountInput?.let(viewModel::add)
       }
@@ -261,7 +261,7 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
   }
 
   private fun showAccountActions(anchor: View, account: AccountCard) {
-    PopupMenu(this, anchor, Gravity.END).apply {
+    PopupMenu(anchor.context, anchor, Gravity.END).apply {
       populateAccountActions(menu, menuInflater, account)
       setForceShowIcon(true)
       show()
@@ -271,7 +271,7 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
   private fun populateAccountActions(actions: Menu, inflater: MenuInflater, account: AccountCard) {
     inflater.inflate(R.menu.account_actions, actions)
     actions.findItem(R.id.account_menu_share).setOnMenuItemClickListener {
-      startActivity(QRCodeShareActivity.createIntent(this, account.id))
+      navigator.presentActivity(QRCodeShareActivity(account.id))
       true
     }
     val canEdit = !viewModel.busy.value
@@ -287,7 +287,7 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
 
   private fun copyAccountCode(account: AccountCard) {
     val code = currentCode(account.id) ?: return
-    val copied = copySensitiveText(getString(R.string.account_copy_code), code)
+    val copied = context.copySensitiveText(getString(R.string.account_copy_code), code)
     showShortMessage(if (copied) R.string.account_code_copied else R.string.account_copy_error)
   }
 
@@ -316,7 +316,7 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
   }
 
   private suspend fun renameAccount(account: AccountCard) {
-    val form = AccountInputDialog.Builder(this).rename(account.accountName).build()
+    val form = AccountInputDialog.Builder(themedContext).rename(account.accountName).build()
     if (AccountInputDialog.RESULT_CONFIRMED == form.await() && form.accountName != account.accountName) {
       val message = getString(R.string.account_rename_confirm_body, account.accountName, form.accountName)
       if (confirm(R.string.account_rename_confirm_title, message, R.string.account_rename)) {
@@ -338,7 +338,7 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
 
   private suspend fun confirm(@StringRes title: Int, message: String, @StringRes positiveAction: Int): Boolean {
     var confirmed = false
-    MaterialAlertDialogBuilder(this)
+    MaterialAlertDialogBuilder(themedContext)
       .setTitle(title)
       .setMessage(message)
       .setNegativeButton(R.string.cancel, null)
@@ -349,7 +349,7 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
   }
 
   private suspend fun showMessage(@StringRes title: Int, @StringRes message: Int) {
-    MaterialAlertDialogBuilder(this)
+    MaterialAlertDialogBuilder(themedContext)
       .setTitle(title)
       .setMessage(message)
       .setPositiveButton(R.string.close, null)
@@ -358,7 +358,7 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
   }
 
   private suspend fun showAbout() {
-    val builder = MaterialAlertDialogBuilder(this)
+    val builder = MaterialAlertDialogBuilder(themedContext)
     val content = DialogAboutBinding.inflate(LayoutInflater.from(builder.context))
     val email = getString(R.string.about_contact_email)
     val repositoryURL = getString(R.string.about_repository_url)
@@ -403,6 +403,6 @@ class MainActivity : BaseActivity<MainViewModel, ActivityMainBinding>() {
     if (dialogJob?.isActive ?: false) {
       return
     }
-    dialogJob = lifecycleScope.launch { block() }
+    dialogJob = viewLifecycleOwner.lifecycleScope.launch { block() }
   }
 }

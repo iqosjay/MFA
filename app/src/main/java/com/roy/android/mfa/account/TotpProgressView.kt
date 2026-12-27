@@ -2,11 +2,10 @@ package com.roy.android.mfa.account
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
-import androidx.core.graphics.ColorUtils
+import androidx.appcompat.R as AppCompatR
 import com.google.android.material.R as MaterialR
 import com.google.android.material.color.MaterialColors
 import com.roy.android.mfa.MainViewModel
@@ -21,15 +20,8 @@ class TotpProgressView(
   constructor(context: Context, attrs: AttributeSet?) : this(context, attrs, 0)
   constructor(context: Context) : this(context, null)
 
-  private val indicatorColor = MaterialColors.getColor(this, MaterialR.attr.colorSecondary)
-  private val trackColor = context.obtainStyledAttributes(intArrayOf(android.R.attr.disabledAlpha)).let {
-    try {
-      val alpha = (Color.alpha(indicatorColor) * it.getFloat(0, 0.2f)).toInt().coerceIn(0, 255)
-      ColorUtils.setAlphaComponent(indicatorColor, alpha)
-    } finally {
-      it.recycle()
-    }
-  }
+  private val indicatorColor = MaterialColors.getColor(this, AppCompatR.attr.colorPrimary)
+  private val trackColor = MaterialColors.getColor(this, MaterialR.attr.colorSurfaceContainerHighest)
   private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
   private var visibleToUser = false
   private val refresh = object : Runnable {
@@ -54,14 +46,15 @@ class TotpProgressView(
     val remainingFraction = (PERIOD_MILLIS - elapsedMillis).toFloat() / PERIOD_MILLIS
     val fillWidth = (right - left) * remainingFraction
 
+    val radius = (bottom - top) / 2f
     paint.let {
       it.color = trackColor
-      canvas.drawRect(left, top, right, bottom, it)
+      canvas.drawRoundRect(left, top, right, bottom, radius, radius, it)
       it.color = indicatorColor
       if (LAYOUT_DIRECTION_RTL == layoutDirection) {
-        canvas.drawRect(right - fillWidth, top, right, bottom, it)
+        canvas.drawRoundRect(right - fillWidth, top, right, bottom, radius, radius, it)
       } else {
-        canvas.drawRect(left, top, left + fillWidth, bottom, it)
+        canvas.drawRoundRect(left, top, left + fillWidth, bottom, radius, radius, it)
       }
     }
   }

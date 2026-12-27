@@ -9,10 +9,11 @@
 
         <TextView
             android:id="@+id/about_message"
-            style="?attr/materialAlertDialogBodyTextStyle"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingStart="?attr/dialogPreferredPadding"
-            android:paddingEnd="?attr/dialogPreferredPadding" />
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp" />
     </androidx.core.widget.NestedScrollView>
 </layout>

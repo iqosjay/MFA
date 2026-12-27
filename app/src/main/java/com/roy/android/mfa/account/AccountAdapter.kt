@@ -13,11 +13,11 @@ import com.roy.android.mfa.TotpClock
 import com.roy.android.mfa.common.BaseListAdapter
 import com.roy.android.mfa.databinding.RowAccountBinding
 
-internal class AccountAdapter(
-  private val copy: (AccountCard) -> Unit,
-  private val manage: (View, AccountCard) -> Unit,
-  private val startDrag: (Holder) -> Boolean
-) : BaseListAdapter<AccountCard, AccountAdapter.Holder>(Diff) {
+internal class AccountAdapter : BaseListAdapter<AccountCard, AccountAdapter.Holder>(Diff) {
+  var onCopy: ((AccountCard) -> Unit)? = null
+  var onManage: ((View, AccountCard) -> Unit)? = null
+  var onStartDrag: ((Holder) -> Boolean)? = null
+
   private var clock = MainViewModel.readClock(System.currentTimeMillis())
 
   fun showAccounts(items: List<AccountCard>) {
@@ -42,12 +42,12 @@ internal class AccountAdapter(
         card.setOnClickListener {
           val position = holder.bindingAdapterPosition
           if (RecyclerView.NO_POSITION != position) {
-            copy(getItem(position))
+            onCopy?.invoke(getItem(position))
           }
         }
         card.setOnLongClickListener { view ->
           // ItemTouchHelper needs an active touch on the list before starting a drag.
-          view.isPressed && view.isInTouchMode && startDrag(holder)
+          view.isPressed && view.isInTouchMode && (onStartDrag?.invoke(holder) ?: false)
         }
         ViewCompat.replaceAccessibilityAction(
           card,
@@ -60,7 +60,7 @@ internal class AccountAdapter(
       it.manageButton.setOnClickListener { anchor ->
         val position = holder.bindingAdapterPosition
         if (RecyclerView.NO_POSITION != position) {
-          manage(anchor, getItem(position))
+          onManage?.invoke(anchor, getItem(position))
         }
       }
     }

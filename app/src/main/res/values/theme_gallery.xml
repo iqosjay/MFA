@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="theme_day">浅色</string>
+  <string name="theme_night">深色</string>
+  <string name="theme_ripple">涟音紫</string>
+  <string name="theme_ocean">海蓝</string>
+  <string name="theme_teal">青绿</string>
+  <string name="theme_rose">玫瑰</string>
+  <string name="theme_amber">琥珀</string>
+  <string name="theme_wallpaper">使用壁纸配色</string>
+  <string name="theme_wallpaper_name">壁纸配色</string>
+  <string name="theme_mode_title">显示模式</string>
+  <string name="theme_system">跟随系统</string>
+  <string name="theme_color_title">配色 · %1$s</string>
+  <string name="theme_preview">验证器配色预览</string>
+  <string name="theme_sample_one">示例账户</string>
+  <string name="theme_sample_two">123 456</string>
+</resources>

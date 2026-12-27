@@ -38,4 +38,4 @@ google-services.json
 *.hprof
 
 # Release APK for the README download
-!/app_1.0.apk
+!/app_3.0.0.apk

@@ -25,3 +25,4 @@ dependencyResolutionManagement {
 rootProject.name = "MFA"
 include(":app")
 include(":lib_core")
+include(":lib_ktv")

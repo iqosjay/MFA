@@ -12,28 +12,23 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="?android:attr/colorBackground"
+        android:background="?attr/colorSurface"
         android:orientation="vertical">
 
         <FrameLayout
             android:id="@+id/theme_toolbar_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/colorPrimary"
-            android:elevation="4dp">
+            android:background="?attr/colorSurfaceContainer"
+            android:elevation="3dp">
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/theme_toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:background="@android:color/transparent"
+                android:layout_height="wrap_content"
                 app:navigationContentDescription="@string/abc_action_bar_up_description"
                 app:navigationIcon="@drawable/ic_scanner_back"
-                app:navigationIconTint="?attr/colorOnPrimary"
-                app:subtitle="@{vm.selectedLabel}"
-                app:subtitleTextColor="?attr/colorOnPrimary"
-                app:title="@string/mfa_theme_title"
-                app:titleTextColor="?attr/colorOnPrimary" />
+                app:title="@string/app_theme" />
         </FrameLayout>
 
         <androidx.recyclerview.widget.RecyclerView
@@ -44,7 +39,8 @@
             android:clipToPadding="false"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingBottom="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="32dp"
             android:scrollbars="vertical" />
     </LinearLayout>
 </layout>
