@@ -201,7 +201,7 @@ class ScannerGuideView(
     super.onDetachedFromWindow()
   }
 
-  private fun animationsEnabled(): Boolean {
+  internal fun animationsEnabled(): Boolean {
     if (Build.VERSION_CODES.O <= Build.VERSION.SDK_INT) {
       return ValueAnimator.areAnimatorsEnabled()
     }
@@ -212,6 +212,8 @@ class ScannerGuideView(
     this.color = color
     this.style = Paint.Style.STROKE
     this.strokeWidth = widthDp * density
+    this.strokeCap = Paint.Cap.ROUND
+    this.strokeJoin = Paint.Join.ROUND
   }
 
   private fun beamGradient(color: Int): LinearGradient {

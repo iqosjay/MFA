@@ -7,6 +7,6 @@
         android:icon="@drawable/ic_scanner_gallery"
         android:title="@string/scanner_gallery_open"
         app:contentDescription="@string/scanner_gallery_open"
-        app:iconTint="?attr/colorOnPrimary"
+        app:iconTint="?attr/colorOnSurfaceVariant"
         app:showAsAction="always" />
 </menu>

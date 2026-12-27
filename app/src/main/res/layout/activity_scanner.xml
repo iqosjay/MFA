@@ -12,27 +12,24 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="?android:attr/colorBackground"
+        android:background="?attr/colorSurface"
         android:orientation="vertical">
 
         <FrameLayout
             android:id="@+id/scanner_toolbar_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/colorPrimary"
-            android:elevation="4dp">
+            android:background="?attr/colorSurfaceContainer"
+            android:elevation="3dp">
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/scanner_toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:background="@android:color/transparent"
+                android:layout_height="wrap_content"
                 app:menu="@menu/scanner_toolbar"
                 app:navigationContentDescription="@string/scanner_back"
                 app:navigationIcon="@drawable/ic_scanner_back"
-                app:navigationIconTint="?attr/colorOnPrimary"
-                app:title="@string/scanner_title"
-                app:titleTextColor="?attr/colorOnPrimary" />
+                app:title="@string/scanner_title" />
         </FrameLayout>
 
         <FrameLayout
@@ -63,7 +60,7 @@
                     android:accessibilityLiveRegion="polite"
                     android:gravity="center"
                     android:text="@{vm.message ?? @string/scanner_message_ready}"
-                    android:textAppearance="?attr/textAppearanceBody2"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="@android:color/white" />
 
                 <androidx.appcompat.widget.AppCompatImageButton
@@ -74,9 +71,8 @@
                     android:contentDescription="@string/scanner_torch_on"
                     android:enabled="false"
                     android:scaleType="centerInside"
-                    android:visibility="gone"
-                    app:srcCompat="@drawable/ic_scanner_torch"
-                    app:tint="@android:color/white" />
+                    android:padding="0dp"
+                    android:visibility="gone" />
             </com.roy.android.mfa.scanner.ScannerGuideView>
         </FrameLayout>
     </LinearLayout>

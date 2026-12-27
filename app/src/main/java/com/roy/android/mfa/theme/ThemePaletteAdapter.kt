@@ -1,120 +1,198 @@
 package com.roy.android.mfa.theme
 
-import android.content.res.ColorStateList
-import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.RippleDrawable
-import android.view.LayoutInflater
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.drawable.ShapeDrawable
+import android.graphics.drawable.shapes.Shape
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.widget.HorizontalScrollView
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.appcompat.widget.AppCompatImageButton
 import androidx.appcompat.widget.TooltipCompat
-import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.R as Material
+import com.google.android.material.materialswitch.MaterialSwitch
 import com.roy.android.mfa.R
 import com.roy.android.mfa.common.BaseListAdapter
-import kotlin.math.roundToInt
+import com.roy.android.mfa.common.utils.dpi
+
+internal enum class ThemeRow { PREVIEW, MODE, PALETTE, WALLPAPER }
 
 internal class ThemePaletteAdapter(
-  private var selected: MaterialSwatch,
-  private val onSelect: (MaterialSwatch) -> Unit,
-) : BaseListAdapter<ThemePaletteEntry, RecyclerView.ViewHolder>(DIFF_CALLBACK) {
-
-  fun updateSelection(swatch: MaterialSwatch) {
-    val previous = selected
-    selected = swatch
-    currentList.forEachIndexed { index, entry ->
-      if (entry is ThemePaletteEntry.Shade && (entry.swatch == previous || entry.swatch == swatch)) {
-        notifyItemChanged(index)
-      }
-    }
+  private val model: ThemeViewModel,
+  wallpaperAvailable: Boolean
+) : BaseListAdapter<ThemeRow, ThemePaletteAdapter.Holder>(Diff) {
+  private object Diff : DiffUtil.ItemCallback<ThemeRow>() {
+    override fun areItemsTheSame(oldItem: ThemeRow, newItem: ThemeRow) = oldItem == newItem
+    override fun areContentsTheSame(oldItem: ThemeRow, newItem: ThemeRow) = oldItem == newItem
   }
 
-  override fun getItemViewType(position: Int): Int =
-    if (getItem(position) is ThemePaletteEntry.Heading) {
-      TYPE_HEADING
-    } else {
-      TYPE_SWATCH
-    }
+  class Holder(view: View) : RecyclerView.ViewHolder(view)
 
-  override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-    val inflater = LayoutInflater.from(parent.context)
-    return if (TYPE_HEADING == viewType) {
-      HeadingHolder(inflater.inflate(R.layout.item_theme_family, parent, false) as TextView)
-    } else {
-      SwatchHolder(inflater.inflate(R.layout.item_theme_swatch, parent, false))
-    }
+  init {
+    submitList(ThemeRow.entries.filter { wallpaperAvailable || ThemeRow.WALLPAPER != it })
   }
 
-  override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-    when (val entry = getItem(position)) {
-      is ThemePaletteEntry.Heading -> (holder as HeadingHolder).bind(entry)
-      is ThemePaletteEntry.Shade   -> (holder as SwatchHolder).bind(entry)
+  override fun getItemViewType(position: Int) = getItem(position).ordinal
+
+  override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
+    val context = parent.context
+    val view = when (ThemeRow.entries[viewType]) {
+      ThemeRow.PREVIEW   -> ThemePreview(context)
+      ThemeRow.MODE      -> modes(context)
+      ThemeRow.PALETTE   -> swatches(context)
+      ThemeRow.WALLPAPER -> MaterialSwitch(context).apply {
+        this.setText(R.string.theme_wallpaper)
+        this.setTextAppearance(Material.style.TextAppearance_Material3_BodyLarge)
+        this.setTextColor(context.palette().text)
+        this.switchPadding = 16.dpi
+        this.minHeight = 64.dpi
+        this.isChecked = context.palette().wallpaper
+        this.setOnClickListener { model.wallpaper(it, isChecked) }
+      }
     }
+    view.layoutParams = RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT)
+    return Holder(view)
   }
 
-  private class HeadingHolder(private val title: TextView) : RecyclerView.ViewHolder(title) {
-    init {
-      ViewCompat.setAccessibilityHeading(title, true)
-    }
+  // Each section has one view type and the host remounts the list on a palette change.
+  override fun onBindViewHolder(holder: Holder, position: Int) {}
 
-    fun bind(entry: ThemePaletteEntry.Heading) {
-      title.setText(entry.family.nameResource)
-    }
+  private fun section(context: Context, heading: String) = LinearLayout(context).apply {
+    this.orientation = LinearLayout.VERTICAL
+    this.setPadding(0, 24.dpi, 0, 0)
+    this.addView(TextView(context).apply {
+      this.text = heading
+      this.setTextAppearance(Material.style.TextAppearance_Material3_TitleSmall)
+      this.setTextColor(context.palette().brand)
+      this.setPadding(0, 0, 0, 8.dpi)
+      ViewCompat.setAccessibilityHeading(this, true)
+    })
   }
 
-  private inner class SwatchHolder(view: View) : RecyclerView.ViewHolder(view) {
-    private val circle = view.findViewById<ImageView>(R.id.swatch_circle) // Keeps the preview separate from the full-cell touch target.
-
-    fun bind(entry: ThemePaletteEntry.Shade) {
-      val swatch = entry.swatch
-      val context = itemView.context
-      val label = entry.label(context)
-      val color = context.getColor(swatch.colorResource)
-      val foreground = if (MIN_WHITE_CONTRAST <= ColorUtils.calculateContrast(Color.WHITE, color)) {
-        Color.WHITE
-      } else {
-        Color.BLACK
+  private fun modes(context: Context): View {
+    val section = section(context, context.getString(R.string.theme_mode_title))
+    val group = ModeButtons(context).apply {
+      this.id = R.id.theme_modes
+      this.isSingleSelection = true
+      this.isSelectionRequired = true
+    }
+    val modes = listOf(AppearanceMode.LIGHT, AppearanceMode.SYSTEM, AppearanceMode.DARK)
+    val buttons = modes.map { mode ->
+      ModeButton(context).apply {
+        this.id = View.generateViewId()
+        this.setText(mode.label)
+        this.contentDescription = context.getString(mode.label)
+        this.isAllCaps = false
+        this.minWidth = 48.dpi
+        this.minHeight = 48.dpi
+        this.setPaddingRelative(8.dpi, 8.dpi, 8.dpi, 8.dpi)
+        this.setOnClickListener { context.selectMode(it, mode) }
       }
-      val checked = swatch == selected
-      val checkIcon = if (checked) {
-        R.drawable.ic_palette_check
-      } else {
-        0
-      }
-      val strokeWidth = context.resources.displayMetrics.density.roundToInt().coerceAtLeast(1)
-      val fill = GradientDrawable().apply {
-        this.shape = GradientDrawable.OVAL
-        setColor(color)
-        setStroke(strokeWidth, ColorUtils.setAlphaComponent(foreground, 76))
-      }
-      circle.let {
-        it.background = RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(foreground, 40)), fill, null)
-        it.setImageResource(checkIcon)
-        it.setColorFilter(foreground)
-      }
-      itemView.let {
-        it.isSelected = checked
-        it.contentDescription = label
-        TooltipCompat.setTooltipText(it, label)
-        it.setOnClickListener {
-          onSelect(swatch)
+    }
+    for (button in buttons) {
+      group.addView(button, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+    }
+    val active = buttons[modes.indexOf(context.appearanceMode())]
+    group.check(active.id)
+    group.bindChecks()
+    // Keep the labels legible in split screen and with large accessibility fonts.
+    val minimum = buttons.maxOf { it.paint.measureText(it.text.toString()).toInt() + 40.dpi } * buttons.size
+    group.addOnLayoutChangeListener { _, left, _, right, _, _, _, _, _ ->
+      val vertical = right - left < minimum
+      val direction = if (vertical) { LinearLayout.VERTICAL } else { LinearLayout.HORIZONTAL }
+      if (direction != group.orientation) {
+        group.orientation = direction
+        for (button in buttons) {
+          // Vertical segments must share a stroke, even with large text.
+          val inset = if (vertical) { 0 } else { 4.dpi }
+          button.insetTop = inset
+          button.insetBottom = inset
+          button.layoutParams = if (vertical) {
+            LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)
+          } else {
+            LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)
+          }
         }
       }
     }
+    section.addView(group, MATCH_PARENT, WRAP_CONTENT)
+    return section
   }
 
-  private companion object {
-    const val MIN_WHITE_CONTRAST = 4.5
-    const val TYPE_HEADING = 0
-    const val TYPE_SWATCH = 1
-
-    val DIFF_CALLBACK = object : DiffUtil.ItemCallback<ThemePaletteEntry>() {
-      override fun areItemsTheSame(oldItem: ThemePaletteEntry, newItem: ThemePaletteEntry) = oldItem == newItem
-      override fun areContentsTheSame(oldItem: ThemePaletteEntry, newItem: ThemePaletteEntry) = oldItem == newItem
+  private fun swatches(context: Context): View {
+    val selected = model.selection(context.appearanceSeed(), context.palette().wallpaper)
+    val name = selected?.let { model.names[it] } ?: R.string.theme_wallpaper_name
+    val section = section(context, context.getString(R.string.theme_color_title, context.getString(name)))
+    val row = LinearLayout(context).apply {
+      this.gravity = Gravity.CENTER
+      this.minimumWidth = appearanceSeeds.size * 52.dpi
     }
+    for ((index, seed) in appearanceSeeds.withIndex()) {
+      val palette = context.paletteForSeed(seed)
+      val active = selected == index
+      val label = context.getString(model.names[index])
+      val mark = AppCompatResources.getDrawable(context, R.drawable.ic_theme_check)?.mutate()
+      mark?.setTint(palette.onBrand)
+      val sample = ShapeDrawable(object : Shape() {
+        override fun draw(canvas: Canvas, paint: Paint) {
+          val unit = width / 52f
+          val inset = unit * 4f
+          paint.color = palette.brand
+          canvas.drawArc(inset, inset, width - inset, height - inset, 180f, 180f, true, paint)
+          paint.color = palette.secondaryContainer
+          canvas.drawArc(inset, inset, width - inset, height - inset, 90f, 90f, true, paint)
+          paint.color = palette.tertiaryContainer
+          canvas.drawArc(inset, inset, width - inset, height - inset, 0f, 90f, true, paint)
+          if (active) {
+            paint.color = palette.brand
+            canvas.drawCircle(width / 2f, height / 2f, 14f * unit, paint)
+            mark?.let {
+              val pad = (16f * unit).toInt()
+              it.setBounds(pad, pad, width.toInt() - pad, height.toInt() - pad)
+              it.draw(canvas)
+            }
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 2f * unit
+            canvas.drawCircle(width / 2f, height / 2f, 25f * unit, paint)
+            paint.style = Paint.Style.FILL
+          }
+        }
+      }).apply {
+        this.intrinsicWidth = 52.dpi
+        this.intrinsicHeight = 52.dpi
+      }
+      val button = AppCompatImageButton(context).apply {
+        this.isSelected = active
+        this.contentDescription = label
+        this.scaleType = ImageView.ScaleType.CENTER
+        val ripple = TypedValue()
+        context.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, ripple, true)
+        this.setBackgroundResource(ripple.resourceId)
+        this.setPadding(0, 0, 0, 0)
+        this.setImageDrawable(sample)
+        this.setOnClickListener { model.select(it, index) }
+        TooltipCompat.setTooltipText(this, label)
+      }
+      row.addView(button, LinearLayout.LayoutParams(0, 64.dpi, 1f))
+    }
+    val strip = HorizontalScrollView(context).apply {
+      this.isFillViewport = true
+      this.isHorizontalScrollBarEnabled = false
+      this.addView(row, WRAP_CONTENT, WRAP_CONTENT)
+    }
+    section.addView(strip, MATCH_PARENT, WRAP_CONTENT)
+    return section
   }
 }

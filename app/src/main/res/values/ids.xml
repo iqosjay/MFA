@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <item type="id" name="theme_modes" />
+  <item type="id" name="menu_fab" />
+  <item type="id" name="menu_scan" />
+  <item type="id" name="menu_manual" />
+</resources>

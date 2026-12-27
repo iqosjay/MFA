@@ -17,24 +17,20 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MFA">
         <activity
-            android:name=".scanner.ScannerActivity"
-            android:exported="false" />
-        <activity
-            android:name=".theme.ThemeActivity"
-            android:exported="false" />
-        <activity
-            android:name=".account.QRCodeShareActivity"
-            android:exported="false" />
-        <activity
+            android:name=".LauncherActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- Preserve pinned launcher shortcuts while hosting all virtual pages in one window. -->
+        <activity-alias
             android:name=".MainActivity"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:targetActivity=".LauncherActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
     </application>
 
 </manifest>

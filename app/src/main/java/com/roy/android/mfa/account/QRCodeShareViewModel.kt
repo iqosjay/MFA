@@ -29,14 +29,14 @@ class QRCodeShareViewModel(private val app: Application) : AndroidViewModel(app)
   val saving = mutableSaving.asStateFlow()
   internal val messages = feedback.receiveAsFlow()
 
-  internal fun load(accountId: String?, primaryColor: Int) {
+  internal fun load(accountId: String, primaryColor: Int) {
     if (loadRequested) {
       return
     }
     loadRequested = true
     viewModelScope.launch {
       try {
-        val data = accountId?.let { dataSource.load(it, primaryColor) }
+        val data = dataSource.load(accountId, primaryColor)
         mutableState.value = data?.let { State.Ready(it) } ?: State.Error
       } catch (x: Throwable) {
         if (x is CancellationException || x is Error) {

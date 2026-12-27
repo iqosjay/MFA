@@ -1,40 +1,34 @@
 package com.roy.android.mfa.theme
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import android.view.View
+import androidx.lifecycle.ViewModel
+import com.roy.android.mfa.R
 
-class ThemeViewModel(application: Application) : AndroidViewModel(application) {
-  internal var selected = MFATheme.selected(application)
-    private set
-  internal val palette: List<ThemePaletteEntry> = buildList {
-    for (family in materialFamilies) {
-      add(ThemePaletteEntry.Heading(family))
-      for (swatch in family.swatches) {
-        add(ThemePaletteEntry.Shade(family, swatch))
-      }
-    }
-  }
-  internal val selectedHeading: Int
-    get() = palette.indexOf(ThemePaletteEntry.Heading(familyOf(selected)))
-  private val mutableSelectedLabel = MutableStateFlow(labelFor(application, selected))
-  val selectedLabel = mutableSelectedLabel.asStateFlow()
+class ThemeViewModel : ViewModel() {
+  val names = listOf(R.string.theme_ripple, R.string.theme_ocean, R.string.theme_teal, R.string.theme_rose, R.string.theme_amber)
 
-  internal fun select(swatch: MaterialSwatch): Boolean {
-    if (selected == swatch) {
-      return false
-    }
-    val application = getApplication<Application>()
-    MFATheme.save(application, swatch)
-    selected = swatch
-    mutableSelectedLabel.value = labelFor(application, swatch)
-    return true
+  fun selection(seed: Int, wallpaper: Boolean): Int? = if (wallpaper) {
+    null
+  } else {
+    appearanceSeeds.indexOf(seed).coerceAtLeast(0)
   }
 
-  private fun labelFor(application: Application, swatch: MaterialSwatch): String =
-    ThemePaletteEntry.Shade(familyOf(swatch), swatch).label(application)
+  fun select(source: View, index: Int) {
+    val context = source.context
+    val seed = appearanceSeeds[index]
+    if (!context.palette().wallpaper && seed == context.appearanceSeed()) {
+      return
+    }
+    (context.themeHost() as PaletteHost).changePalette(source) {
+      context.appearancePreferences().edit().putInt("md3_seed", seed).putBoolean(WALLPAPER_COLORS, false).apply()
+    }
+  }
 
-  private fun familyOf(swatch: MaterialSwatch): MaterialFamily =
-    materialFamilies.first { swatch in it.swatches }
+  // Keep the last fixed palette for when wallpaper colors are turned off.
+  fun wallpaper(source: View, enabled: Boolean) {
+    val context = source.context
+    (context.themeHost() as PaletteHost).changePalette(source) {
+      context.appearancePreferences().edit().putBoolean(WALLPAPER_COLORS, enabled).apply()
+    }
+  }
 }

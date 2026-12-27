@@ -10,7 +10,9 @@ import com.google.zxing.MultiFormatReader
 import com.google.zxing.NotFoundException
 import com.google.zxing.common.HybridBinarizer
 
-internal class QrAnalyzer(private val onDecoded: (String) -> Unit) : ImageAnalysis.Analyzer {
+internal class QrAnalyzer : ImageAnalysis.Analyzer {
+  var onDecoded: ((String) -> Unit)? = null
+
   private val reader = MultiFormatReader().apply {
     setHints(
       mapOf(
@@ -24,7 +26,7 @@ internal class QrAnalyzer(private val onDecoded: (String) -> Unit) : ImageAnalys
   override fun analyze(image: ImageProxy) {
     try {
       val source = extractLuminance(image) ?: return
-      onDecoded(reader.decodeWithState(BinaryBitmap(HybridBinarizer(source))).text)
+      onDecoded?.invoke(reader.decodeWithState(BinaryBitmap(HybridBinarizer(source))).text)
     } catch (x: Throwable) {
       if (x !is NotFoundException) {
         throw x

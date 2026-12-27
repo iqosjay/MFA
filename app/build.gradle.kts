@@ -12,8 +12,8 @@ android {
     applicationId = "com.roy.android.mfa"
     minSdk = 24
     targetSdk = 37
-    versionCode = 1
-    versionName = "1.0"
+    versionCode = 3
+    versionName = "3.0.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -32,7 +32,10 @@ android {
     release {
       signingConfig = publicSigning
       optimization {
-        enable = false
+        enable = true
+        keepRules {
+          includeDefault = true
+        }
       }
     }
   }
@@ -49,6 +52,7 @@ android {
 
 dependencies {
   implementation(project(":lib_core"))
+  implementation(project(":lib_ktv"))
   implementation(libs.activity.ktx)
   implementation(libs.appcompat)
   implementation(libs.camera.camera2)
@@ -60,6 +64,8 @@ dependencies {
   implementation(libs.lifecycle.viewmodel.ktx)
   implementation(libs.recyclerview)
   implementation(libs.material)
+  testImplementation(libs.junit)
   androidTestImplementation(libs.junit)
   androidTestImplementation(libs.ext.junit)
+  androidTestImplementation(libs.espresso.core)
 }

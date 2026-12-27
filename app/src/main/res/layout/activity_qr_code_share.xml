@@ -12,26 +12,23 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="?android:attr/colorBackground"
+        android:background="?attr/colorSurface"
         android:orientation="vertical">
 
         <FrameLayout
             android:id="@+id/qr_share_toolbar_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/colorPrimary"
-            android:elevation="4dp">
+            android:background="?attr/colorSurfaceContainer"
+            android:elevation="3dp">
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/qr_share_toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:background="@android:color/transparent"
+                android:layout_height="wrap_content"
                 app:navigationContentDescription="@string/abc_action_bar_up_description"
                 app:navigationIcon="@drawable/ic_scanner_back"
-                app:navigationIconTint="?attr/colorOnPrimary"
-                app:title="@string/account_binding_qr"
-                app:titleTextColor="?attr/colorOnPrimary" />
+                app:title="@string/account_binding_qr" />
         </FrameLayout>
 
         <FrameLayout
@@ -60,6 +57,8 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_horizontal"
                         android:adjustViewBounds="true"
+                        android:background="@drawable/qr_surface"
+                        android:padding="8dp"
                         android:contentDescription="@string/account_binding_qr"
                         android:maxWidth="280dp"
                         android:maxHeight="280dp"
@@ -71,7 +70,8 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="24dp"
                         android:text="@string/qr_share_manual_details"
-                        android:textAppearance="?attr/textAppearanceHeadline6" />
+                        android:textColor="?attr/colorPrimary"
+                        android:textAppearance="?attr/textAppearanceTitleMedium" />
 
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
@@ -88,28 +88,28 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="@string/account_name"
-                                android:textAppearance="?attr/textAppearanceCaption" />
+                                android:textAppearance="?attr/textAppearanceLabelMedium" />
 
                             <TextView
                                 android:id="@+id/qr_share_account"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:textAppearance="?attr/textAppearanceBody1" />
+                                android:textAppearance="?attr/textAppearanceBodyLarge" />
 
                             <TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="16dp"
                                 android:text="@string/qr_share_issuer_label"
-                                android:textAppearance="?attr/textAppearanceCaption" />
+                                android:textAppearance="?attr/textAppearanceLabelMedium" />
 
                             <TextView
                                 android:id="@+id/qr_share_issuer"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:textAppearance="?attr/textAppearanceBody1" />
+                                android:textAppearance="?attr/textAppearanceBodyLarge" />
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -123,17 +123,17 @@
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
                                     android:text="@string/account_secret"
-                                    android:textAppearance="?attr/textAppearanceCaption" />
+                                    android:textAppearance="?attr/textAppearanceLabelMedium" />
 
                                 <com.google.android.material.button.MaterialButton
                                     android:id="@+id/qr_share_copy_secret"
-                                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                                    style="@style/Widget.Material3.Button.TextButton"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:contentDescription="@string/qr_share_copy_secret_description"
                                     android:minHeight="48dp"
                                     android:text="@string/qr_share_copy_secret"
-                                    android:textColor="?attr/colorSecondary" />
+                                    android:textColor="?attr/colorPrimary" />
                             </LinearLayout>
 
                             <TextView
@@ -144,7 +144,7 @@
                                 android:breakStrategy="simple"
                                 android:fontFamily="monospace"
                                 android:saveEnabled="false"
-                                android:textAppearance="?attr/textAppearanceBody1"
+                                android:textAppearance="?attr/textAppearanceBodyLarge"
                                 android:textDirection="ltr" />
 
                             <TextView
@@ -152,7 +152,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="16dp"
                                 android:text="@string/qr_share_parameters"
-                                android:textAppearance="?attr/textAppearanceBody2" />
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textAppearance="?attr/textAppearanceBodyMedium" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
@@ -165,7 +166,7 @@
                 android:layout_gravity="center"
                 android:contentDescription="@string/qr_share_loading"
                 android:indeterminate="true"
-                app:indicatorColor="?attr/colorSecondary" />
+                app:indicatorColor="?attr/colorPrimary" />
 
             <TextView
                 android:id="@+id/qr_share_error"
@@ -177,7 +178,8 @@
                 android:accessibilityLiveRegion="polite"
                 android:gravity="center"
                 android:text="@string/account_qr_error"
-                android:textAppearance="?attr/textAppearanceBody1"
+                android:textColor="?attr/colorError"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:visibility="gone" />
         </FrameLayout>
 
@@ -186,6 +188,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingStart="16dp"
+            android:background="?attr/colorSurfaceContainerLow"
             android:paddingTop="8dp"
             android:paddingEnd="16dp"
             android:paddingBottom="12dp"
@@ -194,7 +197,8 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/qr_share_save"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:enabled="@{!vm.saving}"
                 android:text="@{vm.saving ? @string/qr_share_saving : @string/qr_share_save}" />
         </FrameLayout>

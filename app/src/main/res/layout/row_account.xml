@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="4dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="4dp"
         android:clickable="true"
@@ -42,7 +42,7 @@
                         android:ellipsize="end"
                         android:maxLines="2"
                         android:text="@{account.accountName}"
-                        android:textAppearance="?attr/textAppearanceSubtitle1" />
+                        android:textAppearance="?attr/textAppearanceTitleMedium" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -50,8 +50,8 @@
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:text="@{account.issuer}"
-                        android:textAppearance="?attr/textAppearanceBody2"
-                        android:textColor="?android:attr/textColorSecondary"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant"
                         android:visibility="@{TextUtils.isEmpty(account.issuer) ? View.GONE : View.VISIBLE}" />
                 </LinearLayout>
 
@@ -63,7 +63,7 @@
                     android:contentDescription="@string/account_manage"
                     android:scaleType="centerInside"
                     app:srcCompat="@drawable/ic_more_vertical"
-                    app:tint="?android:attr/textColorSecondary" />
+                    app:tint="?attr/colorOnSurfaceVariant" />
             </LinearLayout>
 
             <com.roy.android.mfa.account.ScoreboardTextView
@@ -73,15 +73,17 @@
                 android:layout_marginTop="8dp"
                 android:fontFamily="monospace"
                 android:letterSpacing="0.08"
-                android:textAppearance="?attr/textAppearanceHeadline4"
+                android:textColor="?attr/colorPrimary"
+                android:textAppearance="?attr/textAppearanceDisplaySmall"
                 android:textDirection="ltr" />
 
             <com.roy.android.mfa.account.ScoreboardTextView
                 android:id="@+id/refresh_label"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:textAppearance="?attr/textAppearanceCaption" />
+                android:textAppearance="?attr/textAppearanceLabelMedium" />
 
             <com.roy.android.mfa.account.TotpProgressView
                 android:id="@+id/refresh_progress"

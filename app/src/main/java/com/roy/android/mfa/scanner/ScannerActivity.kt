@@ -1,16 +1,11 @@
 package com.roy.android.mfa.scanner
 
 import android.Manifest
-import android.app.Activity
 import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.view.WindowManager
-import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
@@ -24,7 +19,6 @@ import androidx.camera.view.PreviewView
 import androidx.concurrent.futures.await
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
@@ -34,34 +28,11 @@ import com.google.android.material.snackbar.Snackbar
 import com.roy.android.mfa.R
 import com.roy.android.mfa.common.BaseActivity
 import com.roy.android.mfa.databinding.ActivityScannerBinding
-import com.roy.android.mfa.theme.MFATheme
 import java.util.concurrent.Executors
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 class ScannerActivity : BaseActivity<ScannerViewModel, ActivityScannerBinding>() {
-  companion object {
-    private const val EXTRA_ACCOUNT_NAME = "scanner_account_name"
-    private const val EXTRA_ISSUER = "scanner_issuer"
-    private const val EXTRA_SECRET = "scanner_secret"
-
-    val contract: ActivityResultContract<Unit, OtpAccountInput?> = object : ActivityResultContract<Unit, OtpAccountInput?>() {
-      override fun createIntent(context: Context, input: Unit): Intent {
-        return Intent(context, ScannerActivity::class.java)
-      }
-
-      override fun parseResult(resultCode: Int, intent: Intent?): OtpAccountInput? {
-        if (Activity.RESULT_OK != resultCode) {
-          return null
-        }
-        val accountName = intent?.getStringExtra(EXTRA_ACCOUNT_NAME) ?: return null
-        val issuer = intent.getStringExtra(EXTRA_ISSUER) ?: return null
-        val secret = intent.getStringExtra(EXTRA_SECRET) ?: return null
-        return OtpAccountInput(accountName, issuer, secret)
-      }
-    }
-  }
-
   override val bindingLayoutId = R.layout.activity_scanner
   override val modelClass = ScannerViewModel::class.java
 
@@ -72,31 +43,29 @@ class ScannerActivity : BaseActivity<ScannerViewModel, ActivityScannerBinding>()
   private val analysisExecutor = Executors.newSingleThreadExecutor()
   private var imageAnalysis: ImageAnalysis? = null
   private var cameraRequested = false
+  private val torch = TorchDrawable()
   private var torchCamera: Camera? = null
   private var torchSwitching = false
 
-  private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-    if (granted) {
-      startCamera()
-    } else {
-      viewModel.showMessage(R.string.scanner_message_permission_denied)
+  private lateinit var permissionLauncher: ActivityResultLauncher<String>
+  private lateinit var galleryLauncher: ActivityResultLauncher<PickVisualMediaRequest>
+  private var permissionRequested = false
+
+  override fun onInitialize() {
+    permissionRequested = savedPageState?.getBoolean(PERMISSION_REQUESTED) ?: false
+    permissionLauncher = registerResult("camera", ActivityResultContracts.RequestPermission()) { granted ->
+      if (granted) {
+        startCamera()
+      } else {
+        viewModel.showMessage(R.string.scanner_message_permission_denied)
+      }
     }
-  }
-
-  private val galleryLauncher = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-    viewModel.onGallerySelection(uri)
-  }
-
-  override fun onCreate(savedInstanceState: Bundle?) {
-    MFATheme.apply(this)
-    super.onCreate(savedInstanceState)
-    window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-    enableEdgeToEdge()
+    galleryLauncher = registerResult("gallery", ActivityResultContracts.PickVisualMedia(), viewModel::onGallerySelection)
     configureInsets()
 
     binding.let { views ->
       views.scannerToolbar.let { toolbar ->
-        toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        toolbar.setNavigationOnClickListener { onBackPressed() }
         toolbar.setOnMenuItemClickListener { item ->
           if (R.id.scanner_menu_gallery != item.itemId) {
             return@setOnMenuItemClickListener false
@@ -105,24 +74,27 @@ class ScannerActivity : BaseActivity<ScannerViewModel, ActivityScannerBinding>()
           true
         }
       }
-      views.scannerTorch.setOnClickListener { toggleTorch() }
-      views.scannerPreview.previewStreamState.observe(this) { state ->
+      views.scannerTorch.let {
+        it.setImageDrawable(torch)
+        it.setOnClickListener { toggleTorch() }
+      }
+      views.scannerPreview.previewStreamState.observe(viewLifecycleOwner) { state ->
         views.scannerGuide.setStreaming(PreviewView.StreamState.STREAMING == state)
       }
     }
 
-    lifecycleScope.launch {
-      repeatOnLifecycle(Lifecycle.State.RESUMED) {
+    viewLifecycleOwner.lifecycleScope.launch {
+      viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
         launch {
           viewModel.account.collect { account ->
-            if (null != account && !isFinishing) {
-              val result = Intent().apply {
-                putExtra(EXTRA_ACCOUNT_NAME, account.accountName)
-                putExtra(EXTRA_ISSUER, account.issuer)
-                putExtra(EXTRA_SECRET, account.secretBase32)
+            if (null != account) {
+              // Resume may deliver an already decoded result during KTV's lifecycle dispatch.
+              // Navigate on the next turn and keep the secret out of intents and saved state.
+              binding.root.post {
+                if (isResumed) {
+                  navigator.pop(account)
+                }
               }
-              setResult(Activity.RESULT_OK, result)
-              finish()
             }
           }
         }
@@ -137,12 +109,19 @@ class ScannerActivity : BaseActivity<ScannerViewModel, ActivityScannerBinding>()
         }
       }
     }
+  }
 
-    if (!packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) {
+  override fun onSaveInstanceState(outState: Bundle) {
+    outState.putBoolean(PERMISSION_REQUESTED, permissionRequested)
+  }
+
+  override fun onResume() {
+    if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) {
       viewModel.showMessage(R.string.scanner_message_camera_unavailable)
-    } else if (PackageManager.PERMISSION_GRANTED == ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)) {
+    } else if (PackageManager.PERMISSION_GRANTED == ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA)) {
       startCamera()
-    } else if (null == savedInstanceState) {
+    } else if (!permissionRequested) {
+      permissionRequested = true
       permissionLauncher.launch(Manifest.permission.CAMERA)
     } else {
       viewModel.showMessage(R.string.scanner_message_permission_denied)
@@ -174,6 +153,7 @@ class ScannerActivity : BaseActivity<ScannerViewModel, ActivityScannerBinding>()
   }
 
   override fun onDestroy() {
+    torch.jumpToCurrentState()
     torchCamera = null
     imageAnalysis?.clearAnalyzer()
     analysisExecutor.shutdown()
@@ -181,7 +161,6 @@ class ScannerActivity : BaseActivity<ScannerViewModel, ActivityScannerBinding>()
   }
 
   private fun configureInsets() {
-    WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = MFATheme.usesDarkStatusIcons(this)
     binding.let { views ->
       ViewCompat.setOnApplyWindowInsetsListener(views.root) { view, insets ->
         val unsafe = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
@@ -199,10 +178,10 @@ class ScannerActivity : BaseActivity<ScannerViewModel, ActivityScannerBinding>()
     }
     cameraRequested = true
     viewModel.showMessage(R.string.scanner_message_ready)
-    lifecycleScope.launch {
+    viewLifecycleOwner.lifecycleScope.launch {
       try {
-        val provider = ProcessCameraProvider.awaitInstance(applicationContext)
-        if (isFinishing || isDestroyed) {
+        val provider = ProcessCameraProvider.awaitInstance(context.applicationContext)
+        if (host.isFinishing || Lifecycle.State.DESTROYED == viewLifecycleOwner.lifecycle.currentState) {
           return@launch
         }
         val backCamera = CameraSelector.DEFAULT_BACK_CAMERA
@@ -223,10 +202,10 @@ class ScannerActivity : BaseActivity<ScannerViewModel, ActivityScannerBinding>()
           .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
           .build()
           .also {
-            it.setAnalyzer(analysisExecutor, QrAnalyzer(viewModel::onQrDecoded))
+            it.setAnalyzer(analysisExecutor, QrAnalyzer().apply { this.onDecoded = viewModel::onQrDecoded })
           }
         imageAnalysis = analysis
-        observeCamera(provider.bindToLifecycle(this@ScannerActivity, selector, preview, analysis))
+        observeCamera(provider.bindToLifecycle(viewLifecycleOwner, selector, preview, analysis))
       } catch (x: Throwable) {
         if (x is CancellationException || x is Error) {
           throw x
@@ -241,10 +220,10 @@ class ScannerActivity : BaseActivity<ScannerViewModel, ActivityScannerBinding>()
     camera.cameraInfo.let { info ->
       if (info.hasFlashUnit()) {
         torchCamera = camera
-        info.torchState.observe(this) { updateTorchAction() }
+        info.torchState.observe(viewLifecycleOwner) { updateTorchAction() }
         updateTorchAction()
       }
-      info.cameraState.observe(this) { state ->
+      info.cameraState.observe(viewLifecycleOwner) { state ->
         updateTorchAction()
         if (null != state.error) {
           viewModel.showMessage(R.string.scanner_message_camera_unavailable)
@@ -267,6 +246,7 @@ class ScannerActivity : BaseActivity<ScannerViewModel, ActivityScannerBinding>()
       it.isVisible = true
       it.isEnabled = !torchSwitching && CameraState.Type.OPEN == info.cameraState.value?.type
       it.isSelected = torchOn
+      torch.show(torchOn, it.isShown && binding.scannerGuide.animationsEnabled())
       it.contentDescription = getString(title)
     }
   }
@@ -280,22 +260,26 @@ class ScannerActivity : BaseActivity<ScannerViewModel, ActivityScannerBinding>()
     val enable = TorchState.ON != info.torchState.value
     torchSwitching = true
     updateTorchAction()
-    lifecycleScope.launch {
+    viewLifecycleOwner.lifecycleScope.launch {
       try {
         camera.cameraControl.enableTorch(enable).await()
       } catch (x: Throwable) {
         if (x is CancellationException || x is Error) {
           throw x
         }
-        if (!isFinishing && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+        if (!host.isFinishing && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
           Snackbar.make(binding.root, R.string.scanner_torch_error, Snackbar.LENGTH_SHORT).show()
         }
       } finally {
         torchSwitching = false
-        if (!isFinishing && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+        if (!host.isFinishing && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
           updateTorchAction()
         }
       }
     }
+  }
+
+  private companion object {
+    const val PERMISSION_REQUESTED = "camera_requested"
   }
 }

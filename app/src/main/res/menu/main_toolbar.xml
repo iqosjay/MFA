@@ -7,6 +7,6 @@
         android:icon="@drawable/ic_more_vertical"
         android:title="@string/abc_action_menu_overflow_description"
         android:visible="false"
-        app:iconTint="?attr/colorOnPrimary"
+        app:iconTint="?attr/colorOnSurfaceVariant"
         app:showAsAction="always" />
 </menu>
