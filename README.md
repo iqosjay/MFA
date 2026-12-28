@@ -13,6 +13,7 @@
 - 新图标 Timekey 用计时环和钥匙表示定时更新的验证码，支持自适应图标和系统主题图标。
 - 界面采用 Material Design 3。首页按钮上滑隐藏、下滑恢复，轻点加号即可展开扫码和手动录入操作。
 - 主题页支持浅色、跟随系统、深色三种模式。对勾使用 200 毫秒缩放动画。五套内置配色都提供浅色和深色方案，支持动态配色的 Android 12 及以上设备可跟随壁纸取色。
+- 主题预览使用示例账户卡片和加号按钮展示首页配色，首页和预览中的账户卡片都增加了轻微阴影。
 - 首页、扫描、二维码和主题页面通过同一个 Android 宿主中的 VirtualActivity 切换。工程自带独立的 `lib_ktv`。
 - Release 的 `versionCode` 为 `3`，启用 R8 混淆、代码优化和资源缩减。
 
@@ -79,7 +80,7 @@ Gradle 产物位于 `app/build/outputs/apk/release/app-release.apk`，仓库根�
 
 R8 映射文件位于 `app/build/outputs/mapping/release/mapping.txt`。保留同一构建的映射文件可用于还原崩溃堆栈。原生接口和从 C++ 创建的账户对象由 [JNI 规则](lib_core/consumer-rules.pro) 保护。
 
-当前下载包的 SHA-256 为 `4939196A0843F2B90EBBF300FA8F5F6412C3A52F23C16DF57DEBFD1C4D612771`。
+当前下载包的 SHA-256 为 `500B03B753B8BFF4EDA993C3AC94538519454074FBFBEF60035633F22083E03D`。
 
 ## 公开签名
 

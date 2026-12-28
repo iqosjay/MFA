@@ -49,7 +49,9 @@ internal class ThemePaletteAdapter(
   override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
     val context = parent.context
     val view = when (ThemeRow.entries[viewType]) {
-      ThemeRow.PREVIEW   -> ThemePreview(context)
+      ThemeRow.PREVIEW   -> section(context, context.getString(R.string.theme_preview), topPadding = 0).apply {
+        this.addView(ThemePreview(context), MATCH_PARENT, WRAP_CONTENT)
+      }
       ThemeRow.MODE      -> modes(context)
       ThemeRow.PALETTE   -> swatches(context)
       ThemeRow.WALLPAPER -> MaterialSwitch(context).apply {
@@ -69,9 +71,9 @@ internal class ThemePaletteAdapter(
   // Each section has one view type and the host remounts the list on a palette change.
   override fun onBindViewHolder(holder: Holder, position: Int) {}
 
-  private fun section(context: Context, heading: String) = LinearLayout(context).apply {
+  private fun section(context: Context, heading: String, topPadding: Int = 24.dpi) = LinearLayout(context).apply {
     this.orientation = LinearLayout.VERTICAL
-    this.setPadding(0, 24.dpi, 0, 0)
+    this.setPadding(0, topPadding, 0, 0)
     this.addView(TextView(context).apply {
       this.text = heading
       this.setTextAppearance(Material.style.TextAppearance_Material3_TitleSmall)
