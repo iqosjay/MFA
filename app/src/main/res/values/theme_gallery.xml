@@ -12,7 +12,7 @@
   <string name="theme_mode_title">显示模式</string>
   <string name="theme_system">跟随系统</string>
   <string name="theme_color_title">配色 · %1$s</string>
-  <string name="theme_preview">验证器配色预览</string>
-  <string name="theme_sample_one">示例账户</string>
-  <string name="theme_sample_two">123 456</string>
+  <string name="theme_preview">主题预览</string>
+  <string name="theme_sample_account">示例账户</string>
+  <string name="theme_sample_code">123 456</string>
 </resources>

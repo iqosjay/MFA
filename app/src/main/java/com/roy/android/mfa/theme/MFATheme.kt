@@ -131,7 +131,6 @@ internal class MFAPalette(context: Context, val dark: Boolean, val wallpaper: Bo
   val secondaryContainer = MaterialColors.getColor(context, Material.attr.colorSecondaryContainer, context.getColor(R.color.secondary_container))
   val tertiaryContainer = MaterialColors.getColor(context, Material.attr.colorTertiaryContainer, context.getColor(R.color.tertiary_container))
   val surface = MaterialColors.getColor(context, Material.attr.colorSurface, context.getColor(R.color.surface))
-  val containerLowest = MaterialColors.getColor(context, Material.attr.colorSurfaceContainerLowest, context.getColor(R.color.surface_container_lowest))
-  val containerLow = MaterialColors.getColor(context, Material.attr.colorSurfaceContainerLow, context.getColor(R.color.surface_container_low))
+  val outlineVariant = MaterialColors.getColor(context, Material.attr.colorOutlineVariant, context.getColor(R.color.outline_variant))
   val text = MaterialColors.getColor(context, Material.attr.colorOnSurface, context.getColor(R.color.ink))
 }

@@ -4,69 +4,75 @@ import android.content.Context
 import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.view.Gravity
-import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
-import android.widget.ImageView
+import android.view.LayoutInflater
 import android.widget.LinearLayout
-import android.widget.TextView
-import com.google.android.material.R as Material
+import androidx.core.view.doOnLayout
+import com.roy.android.mfa.FloatingMenuButtons
 import com.roy.android.mfa.R
+import com.roy.android.mfa.account.AccountCard
 import com.roy.android.mfa.common.utils.dpf
 import com.roy.android.mfa.common.utils.dpi
+import com.roy.android.mfa.databinding.RowAccountBinding
 
-// Use ordinary text views so the sample respects font scaling without accessing accounts or secrets.
 internal class ThemePreview(context: Context, attrs: AttributeSet?, style: Int, res: Int) : LinearLayout(context, attrs, style, res) {
   constructor(context: Context, attrs: AttributeSet?, style: Int) : this(context, attrs, style, 0)
   constructor(context: Context, attrs: AttributeSet?) : this(context, attrs, 0)
   constructor(context: Context) : this(context, null)
 
-  private val colors = context.palette()
-
   init {
+    val palette = context.palette()
     orientation = VERTICAL
-    background = rounded(colors.containerLow, 24)
-    setPadding(16.dpi, 16.dpi, 16.dpi, 16.dpi)
-    contentDescription = context.getString(R.string.theme_preview)
-    importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
-    val header = LinearLayout(context).apply {
-      this.gravity = Gravity.CENTER_VERTICAL
-      this.addView(ImageView(context).apply {
-        this.setImageResource(R.drawable.ic_mfa_logo)
-      }, 32.dpi, 32.dpi)
-      this.addView(TextView(context).apply {
-        this.setPaddingRelative(12.dpi, 0, 0, 0)
-        this.setText(R.string.app_name)
-        this.setTextAppearance(Material.style.TextAppearance_Material3_TitleMedium)
-        this.setTextColor(colors.text)
-        this.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-      })
+    clipToPadding = false
+    setPadding(0, 12.dpi, 0, 16.dpi)
+    background = GradientDrawable().apply {
+      this.setColor(palette.surface)
+      this.cornerRadius = 24.dpf
+      this.setStroke(1.dpi, palette.outlineVariant)
     }
-    addView(header)
-    bubble(R.string.theme_sample_one, false)
-    bubble(R.string.theme_sample_two, true)
+    addSampleCard()
+    addSampleButton()
   }
 
-  private fun rounded(fill: Int, radius: Int) = GradientDrawable().apply {
-    this.setColor(fill)
-    this.cornerRadius = radius.dpf
-  }
-
-  private fun bubble(label: Int, outgoing: Boolean) {
-    val text = TextView(context).apply {
-      this.setTextAppearance(Material.style.TextAppearance_Material3_BodyMedium)
-      this.setText(label)
-      this.setTextColor(if (outgoing) { colors.onPrimaryContainer } else { colors.text })
-      this.background = rounded(if (outgoing) { colors.primaryContainer } else { colors.containerLowest }, 16)
-      this.setPadding(14.dpi, 8.dpi, 14.dpi, 8.dpi)
-      this.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-    }
-    addView(text, LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
-      this.gravity = if (outgoing) { Gravity.END } else { Gravity.START }
-      this.topMargin = if (outgoing) { 8.dpi } else { 16.dpi }
-      if (outgoing) {
-        this.marginStart = 24.dpi
-      } else {
-        this.marginEnd = 24.dpi
+  private fun addSampleCard() {
+    RowAccountBinding.inflate(LayoutInflater.from(context), this, false).let { row ->
+      row.account = AccountCard(
+        id = "",
+        accountName = context.getString(R.string.theme_sample_account),
+        issuer = context.getString(R.string.app_name),
+        period = 0L
+      )
+      row.executePendingBindings()
+      row.accountCode.setText(R.string.theme_sample_code)
+      // A static sample has no expiry time and should never start the progress timer.
+      row.refreshLabel.visibility = GONE
+      row.refreshProgress.visibility = GONE
+      row.manageButton.let {
+        it.isClickable = false
+        it.isFocusable = false
       }
+      row.root.let {
+        it.isClickable = false
+        it.isFocusable = false
+        it.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        addView(it)
+      }
+    }
+  }
+
+  private fun addSampleButton() {
+    val buttons = FloatingMenuButtons(context)
+    buttons.main.let {
+      it.id = NO_ID
+      it.setOnClickListener(null)
+      it.isClickable = false
+      it.isFocusable = false
+      it.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+      it.doOnLayout { buttons.morph(0f) }
+    }
+    addView(buttons.main, LayoutParams(56.dpi, 56.dpi).apply {
+      this.gravity = Gravity.END
+      this.marginEnd = 16.dpi
+      this.topMargin = 8.dpi
     })
   }
 }
